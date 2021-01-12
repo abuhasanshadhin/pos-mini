@@ -1,0 +1,8 @@
+{
+    "/js/app.js": "/js/app.js",
+    "/css/app.css": "/css/app.css",
+    "/js/chunks/dashboard.js": "/js/chunks/dashboard.js",
+    "/js/chunks/department.js": "/js/chunks/department.js",
+    "/js/chunks/vendors~department.js": "/js/chunks/vendors~department.js",
+    "/js/chunks/category.js": "/js/chunks/category.js"
+}

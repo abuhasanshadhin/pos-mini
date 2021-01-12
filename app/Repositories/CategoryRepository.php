@@ -1,0 +1,74 @@
+<?php
+namespace App\Repositories;
+
+use App\Models\Category;
+use Exception;
+use stdClass;
+
+class CategoryRepository
+{
+    public function Get($req)
+    {
+        return Category::latest()->get();
+    }
+
+    public function GetById($id)
+    {
+        return Category::find($id);
+    }
+
+    public function Insert($req)
+    {
+        $res = new stdClass();
+
+        try {
+            $inputs = $req->all();
+            Category::create($inputs);
+
+            $res->code = 200;
+            $res->message = "Category info saved successfully";
+        } catch(Exception $ex) {
+            $res->code = 500;
+            $res->message = $ex->getMessage();
+        }
+
+        return $res;
+    }
+
+    public function Update($req)
+    {
+        $res = new stdClass();
+
+        try {
+            $item = Category::find($req->id);
+            $inputs = $req->all();
+            $item->update($inputs);
+
+            $res->code = 200;
+            $res->message = "Category info updated successfully";
+        } catch(Exception $ex) {
+            $res->code = 500;
+            $res->message = $ex->getMessage();
+        }
+
+        return $res;
+    }
+
+    public function Delete($req)
+    {
+        $res = new stdClass();
+
+        try {
+            $item = $this->GetById($req->id);
+            $item->delete();
+
+            $res->code = 200;
+            $res->message = "Category info deleted successfully";
+        } catch(Exception $ex) {
+            $res->code = 500;
+            $res->message = $ex->getMessage();
+        }
+
+        return $res;
+    }
+}

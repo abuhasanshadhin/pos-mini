@@ -32,7 +32,7 @@
         </div>
 
         <div class="table-responsive">
-            <table class="table table-bordered">
+            <table class="table table-bordered table-striped">
                 <thead>
                     <tr>
                         <th
@@ -61,6 +61,7 @@
                                 <td
                                     v-for="(_header, _hInd) in headers"
                                     :key="_hInd"
+                                    style="vertical-align: middle"
                                 >
                                     <slot
                                         :name="_header.key"

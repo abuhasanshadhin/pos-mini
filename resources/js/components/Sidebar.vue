@@ -93,6 +93,11 @@ export default {
                     link: "/category",
                     icon: "fa fa-sitemap",
                 },
+                {
+                    text: "Product",
+                    link: "/product",
+                    icon: "fa fa-sitemap",
+                },
                 // {
                 //     text: "Appointment",
                 //     icon: "fa fa-edit",

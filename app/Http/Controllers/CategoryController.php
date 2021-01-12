@@ -14,10 +14,10 @@ class CategoryController extends Controller
         $this->categoryRepo = new CategoryRepository;
     }
 
-    public function getCategorys(Request $request)
+    public function getCategories(Request $request)
     {
-        $categorys = $this->categoryRepo->Get($request);
-        return response()->json(['categorys' => $categorys], 200);
+        $categories = $this->categoryRepo->Get($request);
+        return response()->json(['categories' => $categories], 200);
     }
 
     public function addCategory(Request $request)

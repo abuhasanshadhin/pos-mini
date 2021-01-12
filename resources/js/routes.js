@@ -7,4 +7,8 @@ export default [
         path: '/category',
         component: () => import(/* webpackChunkName: "category" */ './views/category/CategoryList')
     },
+    {
+        path: '/product',
+        component: () => import(/* webpackChunkName: "product" */ './views/product/ProductList')
+    },
 ]

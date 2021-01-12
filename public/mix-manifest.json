@@ -4,5 +4,7 @@
     "/js/chunks/dashboard.js": "/js/chunks/dashboard.js",
     "/js/chunks/department.js": "/js/chunks/department.js",
     "/js/chunks/vendors~department.js": "/js/chunks/vendors~department.js",
-    "/js/chunks/category.js": "/js/chunks/category.js"
+    "/js/chunks/category.js": "/js/chunks/category.js",
+    "/js/chunks/category~product.js": "/js/chunks/category~product.js",
+    "/js/chunks/product.js": "/js/chunks/product.js"
 }

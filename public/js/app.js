@@ -43,7 +43,7 @@
 /******/
 /******/ 	// script path function
 /******/ 	function jsonpScriptSrc(chunkId) {
-/******/ 		return __webpack_require__.p + "js/chunks/" + ({"category":"category","dashboard":"dashboard"}[chunkId]||chunkId) + ".js"
+/******/ 		return __webpack_require__.p + "js/chunks/" + ({"category~product":"category~product","category":"category","product":"product","dashboard":"dashboard"}[chunkId]||chunkId) + ".js"
 /******/ 	}
 /******/
 /******/ 	// The require function
@@ -2385,6 +2385,10 @@ __webpack_require__.r(__webpack_exports__);
       }, {
         text: "Category",
         link: "/category",
+        icon: "fa fa-sitemap"
+      }, {
+        text: "Product",
+        link: "/product",
         icon: "fa fa-sitemap"
       } // {
       //     text: "Appointment",
@@ -27987,7 +27991,12 @@ __webpack_require__.r(__webpack_exports__);
 }, {
   path: '/category',
   component: function component() {
-    return __webpack_require__.e(/*! import() | category */ "category").then(__webpack_require__.bind(null, /*! ./views/category/CategoryList */ "./resources/js/views/category/CategoryList.vue"));
+    return Promise.all(/*! import() | category */[__webpack_require__.e("category~product"), __webpack_require__.e("category")]).then(__webpack_require__.bind(null, /*! ./views/category/CategoryList */ "./resources/js/views/category/CategoryList.vue"));
+  }
+}, {
+  path: '/product',
+  component: function component() {
+    return Promise.all(/*! import() | product */[__webpack_require__.e("category~product"), __webpack_require__.e("product")]).then(__webpack_require__.bind(null, /*! ./views/product/ProductList */ "./resources/js/views/product/ProductList.vue"));
   }
 }]);
 
@@ -28106,16 +28115,119 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var vue__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(vue__WEBPACK_IMPORTED_MODULE_0__);
 /* harmony import */ var vuex__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! vuex */ "./node_modules/vuex/dist/vuex.esm.js");
 /* harmony import */ var _category__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./category */ "./resources/js/store/category.js");
+/* harmony import */ var _product__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./product */ "./resources/js/store/product.js");
+
 
 
 
 vue__WEBPACK_IMPORTED_MODULE_0___default.a.use(vuex__WEBPACK_IMPORTED_MODULE_1__["default"]);
 var store = new vuex__WEBPACK_IMPORTED_MODULE_1__["default"].Store({
   modules: {
-    category: _category__WEBPACK_IMPORTED_MODULE_2__["default"]
+    category: _category__WEBPACK_IMPORTED_MODULE_2__["default"],
+    product: _product__WEBPACK_IMPORTED_MODULE_3__["default"]
   }
 });
 /* harmony default export */ __webpack_exports__["default"] = (store);
+
+/***/ }),
+
+/***/ "./resources/js/store/product.js":
+/*!***************************************!*\
+  !*** ./resources/js/store/product.js ***!
+  \***************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @babel/runtime/regenerator */ "./node_modules/@babel/runtime/regenerator/index.js");
+/* harmony import */ var _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0__);
+
+
+function asyncGeneratorStep(gen, resolve, reject, _next, _throw, key, arg) { try { var info = gen[key](arg); var value = info.value; } catch (error) { reject(error); return; } if (info.done) { resolve(value); } else { Promise.resolve(value).then(_next, _throw); } }
+
+function _asyncToGenerator(fn) { return function () { var self = this, args = arguments; return new Promise(function (resolve, reject) { var gen = fn.apply(self, args); function _next(value) { asyncGeneratorStep(gen, resolve, reject, _next, _throw, "next", value); } function _throw(err) { asyncGeneratorStep(gen, resolve, reject, _next, _throw, "throw", err); } _next(undefined); }); }; }
+
+/* harmony default export */ __webpack_exports__["default"] = ({
+  namespaced: true,
+  state: function state() {
+    return {
+      products: [],
+      loading: false
+    };
+  },
+  getters: {
+    products: function products(state) {
+      return state.products;
+    },
+    loading: function loading(state) {
+      return state.loading;
+    }
+  },
+  mutations: {
+    populateProducts: function populateProducts(state, payload) {
+      return state.products = payload;
+    },
+    changeLoadingStatus: function changeLoadingStatus(state, status) {
+      return state.loading = status;
+    }
+  },
+  actions: {
+    getProducts: function getProducts(context, payload) {
+      return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee() {
+        return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee$(_context) {
+          while (1) {
+            switch (_context.prev = _context.next) {
+              case 0:
+                context.commit('changeLoadingStatus', true);
+                _context.next = 3;
+                return axios.post("get_products", payload).then(function (res) {
+                  context.commit('populateProducts', res.data.products);
+                })["catch"](function (e) {
+                  return snackbar.error(e.response.statusText);
+                });
+
+              case 3:
+                context.commit('changeLoadingStatus', false);
+
+              case 4:
+              case "end":
+                return _context.stop();
+            }
+          }
+        }, _callee);
+      }))();
+    },
+    processProduct: function processProduct(context, payload) {
+      return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee2() {
+        var isSuccess;
+        return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee2$(_context2) {
+          while (1) {
+            switch (_context2.prev = _context2.next) {
+              case 0:
+                isSuccess = false;
+                _context2.next = 3;
+                return axios.post(payload.url, payload.data).then(function (res) {
+                  isSuccess = true;
+                  context.dispatch('getProducts');
+                  snackbar.success(res.data.message);
+                })["catch"](function (e) {
+                  return snackbar.error(e.response.data.message);
+                });
+
+              case 3:
+                return _context2.abrupt("return", isSuccess);
+
+              case 4:
+              case "end":
+                return _context2.stop();
+            }
+          }
+        }, _callee2);
+      }))();
+    }
+  }
+});
 
 /***/ }),
 

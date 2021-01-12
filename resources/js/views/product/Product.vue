@@ -105,6 +105,16 @@
                                         />
                                     </div>
                                     <div class="form-group">
+                                        <label for="description"
+                                            >Description</label
+                                        >
+                                        <textarea
+                                            v-model.trim="productDescription"
+                                            id="description"
+                                            class="form-control"
+                                        ></textarea>
+                                    </div>
+                                    <div class="form-group">
                                         <label for="image">Image</label>
                                         <input
                                             @change="onImageChange"
@@ -176,6 +186,7 @@ export default {
             selectedCategory: null,
             productName: "",
             productPrice: 0,
+            productDescription: "",
             productImage: null,
             loading: false,
             btnDisabled: false,
@@ -194,6 +205,7 @@ export default {
             };
             this.productName = product.name;
             this.productPrice = product.price;
+            this.productDescription = product.description;
             this.imagePreview = product.image
                 ? window.publicPath + "/" + product.image
                 : null;
@@ -233,6 +245,7 @@ export default {
                     category_id: this.selectedCategory.id,
                     name: this.productName,
                     price: this.productPrice,
+                    description: this.productDescription,
                 };
 
                 let fd = new FormData();
@@ -287,6 +300,6 @@ export default {
     height: 150px;
     object-fit: contain;
     border: 2px solid #d2cfcf;
-    margin-top: 60px;
+    margin-top: 100px;
 }
 </style>

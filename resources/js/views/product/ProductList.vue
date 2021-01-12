@@ -41,6 +41,14 @@
                     </template>
                     <template v-slot:[`action`]="{ item }">
                         <button
+                            @click.prevent="showProductDetails(item)"
+                            type="button"
+                            class="btn-action text-dark"
+                            title="Product Details"
+                        >
+                            <i class="fa fa-eye"></i>
+                        </button>
+                        <button
                             @click.prevent="showEditModal(item)"
                             type="button"
                             class="btn-action text-info"
@@ -64,6 +72,11 @@
 
         <product-modal ref="editModal" :data="productInfo"></product-modal>
 
+        <product-details
+            ref="productDetails"
+            :data="productInfo"
+        ></product-details>
+
         <delete-confirm
             ref="deleteConfirm"
             @confirm="deleteProduct"
@@ -75,12 +88,14 @@
 import ProductModal from "./Product";
 import DataTable from "../../components/DataTable";
 import DeleteConfirm from "../../components/Confirm";
+import ProductDetails from "./ProductDetails";
 
 export default {
     components: {
         ProductModal,
         DataTable,
         DeleteConfirm,
+        ProductDetails,
     },
     data() {
         return {
@@ -102,6 +117,10 @@ export default {
         this.$store.dispatch("product/getProducts");
     },
     methods: {
+        showProductDetails(product) {
+            this.productInfo = product;
+            this.$refs.productDetails.isModalShow = true;
+        },
         showEditModal(product) {
             this.productInfo = product;
             this.$refs.editModal.isModalShow = true;

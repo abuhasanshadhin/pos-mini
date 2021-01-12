@@ -18,6 +18,7 @@ class CreateProductsTable extends Migration
             $table->unsignedInteger('category_id');
             $table->string('name');
             $table->decimal('price', 18, 2);
+            $table->text('description')->nullable();
             $table->text('image')->nullable();
             $table->softDeletes();
             $table->timestamps();

@@ -18,7 +18,16 @@
                 <footer class="sticky-footer bg-white">
                     <div class="container my-auto">
                         <div class="copyright text-center my-auto">
-                            <span>Copyright &copy; Your Website 2020</span>
+                            <span
+                                >Copyright &copy;
+                                {{
+                                    $store.getters["setting/settings"] != null
+                                        ? $store.getters["setting/settings"]
+                                              .shop_name
+                                        : ""
+                                }}
+                                - {{ new Date().getFullYear() }}</span
+                            >
                         </div>
                     </div>
                 </footer>
@@ -51,6 +60,7 @@ export default {
         };
     },
     created() {
+        this.$store.dispatch("setting/getSettings");
         setInterval(() => {
             // this.isOnLine = navigator.onLine;
         }, 1);

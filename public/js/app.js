@@ -43,7 +43,7 @@
 /******/
 /******/ 	// script path function
 /******/ 	function jsonpScriptSrc(chunkId) {
-/******/ 		return __webpack_require__.p + "js/chunks/" + ({"category~product":"category~product","category":"category","product":"product","dashboard":"dashboard"}[chunkId]||chunkId) + ".js"
+/******/ 		return __webpack_require__.p + "js/chunks/" + ({"category~product":"category~product","category":"category","product":"product","dashboard":"dashboard","sale":"sale","shop-settings":"shop-settings"}[chunkId]||chunkId) + ".js"
 /******/ 	}
 /******/
 /******/ 	// The require function
@@ -2108,153 +2108,6 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
 
 /* harmony default export */ __webpack_exports__["default"] = ({
   directives: {
@@ -2262,18 +2115,10 @@ __webpack_require__.r(__webpack_exports__);
   },
   data: function data() {
     return {
-      showAlertDropdown: false,
-      showMessageDropdown: false,
       showUserDropdown: false
     };
   },
   watch: {
-    showAlertDropdown: function showAlertDropdown(val) {
-      if (val) this.showMessageDropdown = this.showUserDropdown = false;
-    },
-    showMessageDropdown: function showMessageDropdown(val) {
-      if (val) this.showAlertDropdown = this.showUserDropdown = false;
-    },
     showUserDropdown: function showUserDropdown(val) {
       if (val) this.showAlertDropdown = this.showMessageDropdown = false;
     }
@@ -2383,6 +2228,10 @@ __webpack_require__.r(__webpack_exports__);
         link: "/",
         icon: "fas fa-home"
       }, {
+        text: "Sale",
+        link: "/sale",
+        icon: "fa fa-sitemap"
+      }, {
         text: "Category",
         link: "/category",
         icon: "fa fa-sitemap"
@@ -2390,6 +2239,10 @@ __webpack_require__.r(__webpack_exports__);
         text: "Product",
         link: "/product",
         icon: "fa fa-sitemap"
+      }, {
+        text: "Settings",
+        link: "/shop-settings",
+        icon: "fa fa-cog"
       } // {
       //     text: "Appointment",
       //     icon: "fa fa-edit",
@@ -2473,6 +2326,15 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
+//
 
 
 /* harmony default export */ __webpack_exports__["default"] = ({
@@ -2486,6 +2348,7 @@ __webpack_require__.r(__webpack_exports__);
     };
   },
   created: function created() {
+    this.$store.dispatch("setting/getSettings");
     setInterval(function () {// this.isOnLine = navigator.onLine;
     }, 1);
   }
@@ -6622,150 +6485,6 @@ var render = function() {
       },
       [
         _c("ul", { staticClass: "navbar-nav ml-auto" }, [
-          _c("li", { staticClass: "nav-item dropdown no-arrow mx-1" }, [
-            _c(
-              "a",
-              {
-                staticClass: "nav-link dropdown-toggle",
-                attrs: {
-                  href: "javascript:",
-                  "data-toggle": "dropdown",
-                  "aria-haspopup": "true",
-                  "aria-expanded": _vm.showAlertDropdown
-                },
-                on: {
-                  click: function($event) {
-                    _vm.showAlertDropdown = !_vm.showAlertDropdown
-                  }
-                }
-              },
-              [
-                _c("i", { staticClass: "fas fa-bell fa-fw" }),
-                _vm._v(" "),
-                _c(
-                  "span",
-                  { staticClass: "badge badge-danger badge-counter" },
-                  [_vm._v("3+")]
-                )
-              ]
-            ),
-            _vm._v(" "),
-            _vm.showAlertDropdown
-              ? _c(
-                  "div",
-                  {
-                    directives: [
-                      {
-                        name: "on-clickaway",
-                        rawName: "v-on-clickaway",
-                        value: function() {
-                          return (_vm.showAlertDropdown = false)
-                        },
-                        expression: "() => (showAlertDropdown = false)"
-                      }
-                    ],
-                    staticClass:
-                      "dropdown-list dropdown-menu dropdown-menu-right shadow animated--grow-in",
-                    attrs: { "aria-labelledby": "alertsDropdown" }
-                  },
-                  [
-                    _c("h6", { staticClass: "dropdown-header" }, [
-                      _vm._v("Alerts Center")
-                    ]),
-                    _vm._v(" "),
-                    _vm._m(0),
-                    _vm._v(" "),
-                    _vm._m(1),
-                    _vm._v(" "),
-                    _vm._m(2),
-                    _vm._v(" "),
-                    _c(
-                      "a",
-                      {
-                        staticClass:
-                          "dropdown-item text-center small text-gray-500",
-                        attrs: { href: "#" }
-                      },
-                      [_vm._v("Show All Alerts")]
-                    )
-                  ]
-                )
-              : _vm._e()
-          ]),
-          _vm._v(" "),
-          _c("li", { staticClass: "nav-item dropdown no-arrow mx-1" }, [
-            _c(
-              "a",
-              {
-                staticClass: "nav-link dropdown-toggle",
-                attrs: {
-                  href: "javascript:",
-                  "data-toggle": "dropdown",
-                  "aria-haspopup": "true",
-                  "aria-expanded": _vm.showMessageDropdown
-                },
-                on: {
-                  click: function($event) {
-                    _vm.showMessageDropdown = !_vm.showMessageDropdown
-                  }
-                }
-              },
-              [
-                _c("i", { staticClass: "fas fa-envelope fa-fw" }),
-                _vm._v(" "),
-                _c(
-                  "span",
-                  { staticClass: "badge badge-danger badge-counter" },
-                  [_vm._v("7")]
-                )
-              ]
-            ),
-            _vm._v(" "),
-            _vm.showMessageDropdown
-              ? _c(
-                  "div",
-                  {
-                    directives: [
-                      {
-                        name: "on-clickaway",
-                        rawName: "v-on-clickaway",
-                        value: function() {
-                          return (_vm.showMessageDropdown = false)
-                        },
-                        expression: "() => (showMessageDropdown = false)"
-                      }
-                    ],
-                    staticClass:
-                      "dropdown-list dropdown-menu dropdown-menu-right shadow animated--grow-in",
-                    attrs: { "aria-labelledby": "messagesDropdown" }
-                  },
-                  [
-                    _c("h6", { staticClass: "dropdown-header" }, [
-                      _vm._v("Message Center")
-                    ]),
-                    _vm._v(" "),
-                    _vm._m(3),
-                    _vm._v(" "),
-                    _vm._m(4),
-                    _vm._v(" "),
-                    _vm._m(5),
-                    _vm._v(" "),
-                    _vm._m(6),
-                    _vm._v(" "),
-                    _c(
-                      "a",
-                      {
-                        staticClass:
-                          "dropdown-item text-center small text-gray-500",
-                        attrs: { href: "#" }
-                      },
-                      [_vm._v("Read More Messages")]
-                    )
-                  ]
-                )
-              : _vm._e()
-          ]),
-          _vm._v(" "),
           _c("div", { staticClass: "topbar-divider d-none d-sm-block" }),
           _vm._v(" "),
           _c("li", { staticClass: "nav-item dropdown no-arrow" }, [
@@ -6822,11 +6541,11 @@ var render = function() {
                     attrs: { "aria-labelledby": "userDropdown" }
                   },
                   [
-                    _vm._m(7),
+                    _vm._m(0),
                     _vm._v(" "),
-                    _vm._m(8),
+                    _vm._m(1),
                     _vm._v(" "),
-                    _vm._m(9),
+                    _vm._m(2),
                     _vm._v(" "),
                     _c("div", { staticClass: "dropdown-divider" }),
                     _vm._v(" "),
@@ -6842,7 +6561,9 @@ var render = function() {
                           staticClass:
                             "fas fa-sign-out-alt fa-sm fa-fw mr-2 text-gray-400"
                         }),
-                        _vm._v("\n            Logout\n          ")
+                        _vm._v(
+                          "\n                        Logout\n                    "
+                        )
                       ]
                     )
                   ]
@@ -6859,242 +6580,9 @@ var staticRenderFns = [
     var _vm = this
     var _h = _vm.$createElement
     var _c = _vm._self._c || _h
-    return _c(
-      "a",
-      {
-        staticClass: "dropdown-item d-flex align-items-center",
-        attrs: { href: "#" }
-      },
-      [
-        _c("div", { staticClass: "mr-3" }, [
-          _c("div", { staticClass: "icon-circle bg-primary" }, [
-            _c("i", { staticClass: "fas fa-file-alt text-white" })
-          ])
-        ]),
-        _vm._v(" "),
-        _c("div", [
-          _c("div", { staticClass: "small text-gray-500" }, [
-            _vm._v("December 12, 2019")
-          ]),
-          _vm._v(" "),
-          _c("span", { staticClass: "font-weight-bold" }, [
-            _vm._v("A new monthly report is ready to download!")
-          ])
-        ])
-      ]
-    )
-  },
-  function() {
-    var _vm = this
-    var _h = _vm.$createElement
-    var _c = _vm._self._c || _h
-    return _c(
-      "a",
-      {
-        staticClass: "dropdown-item d-flex align-items-center",
-        attrs: { href: "#" }
-      },
-      [
-        _c("div", { staticClass: "mr-3" }, [
-          _c("div", { staticClass: "icon-circle bg-success" }, [
-            _c("i", { staticClass: "fas fa-donate text-white" })
-          ])
-        ]),
-        _vm._v(" "),
-        _c("div", [
-          _c("div", { staticClass: "small text-gray-500" }, [
-            _vm._v("December 7, 2019")
-          ]),
-          _vm._v(
-            "\n              $290.29 has been deposited into your account!\n            "
-          )
-        ])
-      ]
-    )
-  },
-  function() {
-    var _vm = this
-    var _h = _vm.$createElement
-    var _c = _vm._self._c || _h
-    return _c(
-      "a",
-      {
-        staticClass: "dropdown-item d-flex align-items-center",
-        attrs: { href: "#" }
-      },
-      [
-        _c("div", { staticClass: "mr-3" }, [
-          _c("div", { staticClass: "icon-circle bg-warning" }, [
-            _c("i", { staticClass: "fas fa-exclamation-triangle text-white" })
-          ])
-        ]),
-        _vm._v(" "),
-        _c("div", [
-          _c("div", { staticClass: "small text-gray-500" }, [
-            _vm._v("December 2, 2019")
-          ]),
-          _vm._v(
-            "\n              Spending Alert: We've noticed unusually high spending for your\n              account.\n            "
-          )
-        ])
-      ]
-    )
-  },
-  function() {
-    var _vm = this
-    var _h = _vm.$createElement
-    var _c = _vm._self._c || _h
-    return _c(
-      "a",
-      {
-        staticClass: "dropdown-item d-flex align-items-center",
-        attrs: { href: "#" }
-      },
-      [
-        _c("div", { staticClass: "dropdown-list-image mr-3" }, [
-          _c("img", {
-            staticClass: "rounded-circle",
-            attrs: {
-              src: "https://source.unsplash.com/fn_BT9fwg_E/60x60",
-              alt: ""
-            }
-          }),
-          _vm._v(" "),
-          _c("div", { staticClass: "status-indicator bg-success" })
-        ]),
-        _vm._v(" "),
-        _c("div", { staticClass: "font-weight-bold" }, [
-          _c("div", { staticClass: "text-truncate" }, [
-            _vm._v(
-              "\n                Hi there! I am wondering if you can help me with a problem\n                I've been having.\n              "
-            )
-          ]),
-          _vm._v(" "),
-          _c("div", { staticClass: "small text-gray-500" }, [
-            _vm._v("Emily Fowler · 58m")
-          ])
-        ])
-      ]
-    )
-  },
-  function() {
-    var _vm = this
-    var _h = _vm.$createElement
-    var _c = _vm._self._c || _h
-    return _c(
-      "a",
-      {
-        staticClass: "dropdown-item d-flex align-items-center",
-        attrs: { href: "#" }
-      },
-      [
-        _c("div", { staticClass: "dropdown-list-image mr-3" }, [
-          _c("img", {
-            staticClass: "rounded-circle",
-            attrs: {
-              src: "https://source.unsplash.com/AU4VPcFN4LE/60x60",
-              alt: ""
-            }
-          }),
-          _vm._v(" "),
-          _c("div", { staticClass: "status-indicator" })
-        ]),
-        _vm._v(" "),
-        _c("div", [
-          _c("div", { staticClass: "text-truncate" }, [
-            _vm._v(
-              "\n                I have the photos that you ordered last month, how would you\n                like them sent to you?\n              "
-            )
-          ]),
-          _vm._v(" "),
-          _c("div", { staticClass: "small text-gray-500" }, [
-            _vm._v("Jae Chun · 1d")
-          ])
-        ])
-      ]
-    )
-  },
-  function() {
-    var _vm = this
-    var _h = _vm.$createElement
-    var _c = _vm._self._c || _h
-    return _c(
-      "a",
-      {
-        staticClass: "dropdown-item d-flex align-items-center",
-        attrs: { href: "#" }
-      },
-      [
-        _c("div", { staticClass: "dropdown-list-image mr-3" }, [
-          _c("img", {
-            staticClass: "rounded-circle",
-            attrs: {
-              src: "https://source.unsplash.com/CS2uCrpNzJY/60x60",
-              alt: ""
-            }
-          }),
-          _vm._v(" "),
-          _c("div", { staticClass: "status-indicator bg-warning" })
-        ]),
-        _vm._v(" "),
-        _c("div", [
-          _c("div", { staticClass: "text-truncate" }, [
-            _vm._v(
-              "\n                Last month's report looks great, I am very happy with the\n                progress so far, keep up the good work!\n              "
-            )
-          ]),
-          _vm._v(" "),
-          _c("div", { staticClass: "small text-gray-500" }, [
-            _vm._v("Morgan Alvarez · 2d")
-          ])
-        ])
-      ]
-    )
-  },
-  function() {
-    var _vm = this
-    var _h = _vm.$createElement
-    var _c = _vm._self._c || _h
-    return _c(
-      "a",
-      {
-        staticClass: "dropdown-item d-flex align-items-center",
-        attrs: { href: "#" }
-      },
-      [
-        _c("div", { staticClass: "dropdown-list-image mr-3" }, [
-          _c("img", {
-            staticClass: "rounded-circle",
-            attrs: {
-              src: "https://source.unsplash.com/Mv9hjnEUHR4/60x60",
-              alt: ""
-            }
-          }),
-          _vm._v(" "),
-          _c("div", { staticClass: "status-indicator bg-success" })
-        ]),
-        _vm._v(" "),
-        _c("div", [
-          _c("div", { staticClass: "text-truncate" }, [
-            _vm._v(
-              "\n                Am I a good boy? The reason I ask is because someone told me\n                that people say this to all dogs, even if they aren't good...\n              "
-            )
-          ]),
-          _vm._v(" "),
-          _c("div", { staticClass: "small text-gray-500" }, [
-            _vm._v("Chicken the Dog · 2w")
-          ])
-        ])
-      ]
-    )
-  },
-  function() {
-    var _vm = this
-    var _h = _vm.$createElement
-    var _c = _vm._self._c || _h
     return _c("a", { staticClass: "dropdown-item", attrs: { href: "#" } }, [
       _c("i", { staticClass: "fas fa-user fa-sm fa-fw mr-2 text-gray-400" }),
-      _vm._v("\n            Profile\n          ")
+      _vm._v("\n                        Profile\n                    ")
     ])
   },
   function() {
@@ -7103,7 +6591,7 @@ var staticRenderFns = [
     var _c = _vm._self._c || _h
     return _c("a", { staticClass: "dropdown-item", attrs: { href: "#" } }, [
       _c("i", { staticClass: "fas fa-cogs fa-sm fa-fw mr-2 text-gray-400" }),
-      _vm._v("\n            Settings\n          ")
+      _vm._v("\n                        Settings\n                    ")
     ])
   },
   function() {
@@ -7112,7 +6600,7 @@ var staticRenderFns = [
     var _c = _vm._self._c || _h
     return _c("a", { staticClass: "dropdown-item", attrs: { href: "#" } }, [
       _c("i", { staticClass: "fas fa-list fa-sm fa-fw mr-2 text-gray-400" }),
-      _vm._v("\n            Activity Log\n          ")
+      _vm._v("\n                        Activity Log\n                    ")
     ])
   }
 ]
@@ -7276,10 +6764,7 @@ var staticRenderFns = [
           _c("i", { staticClass: "fas fa-laugh-wink" })
         ]),
         _vm._v(" "),
-        _c("div", { staticClass: "sidebar-brand-text mx-3" }, [
-          _vm._v("SB Admin "),
-          _c("sup", [_vm._v("2")])
-        ])
+        _c("div", { staticClass: "sidebar-brand-text mx-3" }, [_vm._v("P O S")])
       ]
     )
   }
@@ -7335,7 +6820,24 @@ var render = function() {
               1
             ),
             _vm._v(" "),
-            _vm._m(0)
+            _c("footer", { staticClass: "sticky-footer bg-white" }, [
+              _c("div", { staticClass: "container my-auto" }, [
+                _c("div", { staticClass: "copyright text-center my-auto" }, [
+                  _c("span", [
+                    _vm._v(
+                      "Copyright ©\n                            " +
+                        _vm._s(
+                          _vm.$store.getters["setting/settings"] != null
+                            ? _vm.$store.getters["setting/settings"].shop_name
+                            : ""
+                        ) +
+                        "\n                            - " +
+                        _vm._s(new Date().getFullYear())
+                    )
+                  ])
+                ])
+              ])
+            ])
           ]
         )
       ],
@@ -7343,23 +6845,11 @@ var render = function() {
     ),
     _vm._v(" "),
     !_vm.isOnLine
-      ? _c("div", { staticClass: "access-denied" }, [_vm._m(1)])
+      ? _c("div", { staticClass: "access-denied" }, [_vm._m(0)])
       : _vm._e()
   ])
 }
 var staticRenderFns = [
-  function() {
-    var _vm = this
-    var _h = _vm.$createElement
-    var _c = _vm._self._c || _h
-    return _c("footer", { staticClass: "sticky-footer bg-white" }, [
-      _c("div", { staticClass: "container my-auto" }, [
-        _c("div", { staticClass: "copyright text-center my-auto" }, [
-          _c("span", [_vm._v("Copyright © Your Website 2020")])
-        ])
-      ])
-    ])
-  },
   function() {
     var _vm = this
     var _h = _vm.$createElement
@@ -27998,6 +27488,16 @@ __webpack_require__.r(__webpack_exports__);
   component: function component() {
     return Promise.all(/*! import() | product */[__webpack_require__.e("category~product"), __webpack_require__.e("product")]).then(__webpack_require__.bind(null, /*! ./views/product/ProductList */ "./resources/js/views/product/ProductList.vue"));
   }
+}, {
+  path: '/sale',
+  component: function component() {
+    return __webpack_require__.e(/*! import() | sale */ "sale").then(__webpack_require__.bind(null, /*! ./views/sale/SaleEntry */ "./resources/js/views/sale/SaleEntry.vue"));
+  }
+}, {
+  path: '/shop-settings',
+  component: function component() {
+    return __webpack_require__.e(/*! import() | shop-settings */ "shop-settings").then(__webpack_require__.bind(null, /*! ./views/setting/ShopSettings */ "./resources/js/views/setting/ShopSettings.vue"));
+  }
 }]);
 
 /***/ }),
@@ -28116,6 +27616,8 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var vuex__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! vuex */ "./node_modules/vuex/dist/vuex.esm.js");
 /* harmony import */ var _category__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./category */ "./resources/js/store/category.js");
 /* harmony import */ var _product__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./product */ "./resources/js/store/product.js");
+/* harmony import */ var _setting__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./setting */ "./resources/js/store/setting.js");
+
 
 
 
@@ -28124,7 +27626,8 @@ vue__WEBPACK_IMPORTED_MODULE_0___default.a.use(vuex__WEBPACK_IMPORTED_MODULE_1__
 var store = new vuex__WEBPACK_IMPORTED_MODULE_1__["default"].Store({
   modules: {
     category: _category__WEBPACK_IMPORTED_MODULE_2__["default"],
-    product: _product__WEBPACK_IMPORTED_MODULE_3__["default"]
+    product: _product__WEBPACK_IMPORTED_MODULE_3__["default"],
+    setting: _setting__WEBPACK_IMPORTED_MODULE_4__["default"]
   }
 });
 /* harmony default export */ __webpack_exports__["default"] = (store);
@@ -28210,6 +27713,106 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
                 return axios.post(payload.url, payload.data).then(function (res) {
                   isSuccess = true;
                   context.dispatch('getProducts');
+                  snackbar.success(res.data.message);
+                })["catch"](function (e) {
+                  return snackbar.error(e.response.data.message);
+                });
+
+              case 3:
+                return _context2.abrupt("return", isSuccess);
+
+              case 4:
+              case "end":
+                return _context2.stop();
+            }
+          }
+        }, _callee2);
+      }))();
+    }
+  }
+});
+
+/***/ }),
+
+/***/ "./resources/js/store/setting.js":
+/*!***************************************!*\
+  !*** ./resources/js/store/setting.js ***!
+  \***************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @babel/runtime/regenerator */ "./node_modules/@babel/runtime/regenerator/index.js");
+/* harmony import */ var _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0__);
+
+
+function asyncGeneratorStep(gen, resolve, reject, _next, _throw, key, arg) { try { var info = gen[key](arg); var value = info.value; } catch (error) { reject(error); return; } if (info.done) { resolve(value); } else { Promise.resolve(value).then(_next, _throw); } }
+
+function _asyncToGenerator(fn) { return function () { var self = this, args = arguments; return new Promise(function (resolve, reject) { var gen = fn.apply(self, args); function _next(value) { asyncGeneratorStep(gen, resolve, reject, _next, _throw, "next", value); } function _throw(err) { asyncGeneratorStep(gen, resolve, reject, _next, _throw, "throw", err); } _next(undefined); }); }; }
+
+/* harmony default export */ __webpack_exports__["default"] = ({
+  namespaced: true,
+  state: function state() {
+    return {
+      settings: null,
+      loading: false
+    };
+  },
+  getters: {
+    settings: function settings(state) {
+      return state.settings;
+    },
+    loading: function loading(state) {
+      return state.loading;
+    }
+  },
+  mutations: {
+    populateSettings: function populateSettings(state, payload) {
+      return state.settings = payload;
+    },
+    changeLoadingStatus: function changeLoadingStatus(state, status) {
+      return state.loading = status;
+    }
+  },
+  actions: {
+    getSettings: function getSettings(context, payload) {
+      return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee() {
+        return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee$(_context) {
+          while (1) {
+            switch (_context.prev = _context.next) {
+              case 0:
+                context.commit('changeLoadingStatus', true);
+                _context.next = 3;
+                return axios.get("get_settings", payload).then(function (res) {
+                  context.commit('populateSettings', res.data.settings);
+                })["catch"](function (e) {
+                  return snackbar.error(e.response.statusText);
+                });
+
+              case 3:
+                context.commit('changeLoadingStatus', false);
+
+              case 4:
+              case "end":
+                return _context.stop();
+            }
+          }
+        }, _callee);
+      }))();
+    },
+    processSetting: function processSetting(context, payload) {
+      return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee2() {
+        var isSuccess;
+        return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee2$(_context2) {
+          while (1) {
+            switch (_context2.prev = _context2.next) {
+              case 0:
+                isSuccess = false;
+                _context2.next = 3;
+                return axios.post(payload.url, payload.data).then(function (res) {
+                  isSuccess = true;
+                  context.dispatch('getSettings');
                   snackbar.success(res.data.message);
                 })["catch"](function (e) {
                   return snackbar.error(e.response.data.message);

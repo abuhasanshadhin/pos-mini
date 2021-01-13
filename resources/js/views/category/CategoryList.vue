@@ -78,7 +78,6 @@ export default {
     },
     data() {
         return {
-            posts: [],
             headers: [
                 { text: "SL", key: "sl" },
                 { text: "Name", key: "name", search: true },

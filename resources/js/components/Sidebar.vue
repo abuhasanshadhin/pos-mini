@@ -11,7 +11,7 @@
                 <div class="sidebar-brand-icon rotate-n-15">
                     <i class="fas fa-laugh-wink"></i>
                 </div>
-                <div class="sidebar-brand-text mx-3">SB Admin <sup>2</sup></div>
+                <div class="sidebar-brand-text mx-3">P O S</div>
             </a>
 
             <hr class="sidebar-divider my-0 mb-2" />
@@ -89,6 +89,11 @@ export default {
                     icon: "fas fa-home",
                 },
                 {
+                    text: "Sale",
+                    link: "/sale",
+                    icon: "fa fa-sitemap",
+                },
+                {
                     text: "Category",
                     link: "/category",
                     icon: "fa fa-sitemap",
@@ -97,6 +102,11 @@ export default {
                     text: "Product",
                     link: "/product",
                     icon: "fa fa-sitemap",
+                },
+                {
+                    text: "Settings",
+                    link: "/shop-settings",
+                    icon: "fa fa-cog",
                 },
                 // {
                 //     text: "Appointment",

@@ -11,4 +11,12 @@ export default [
         path: '/product',
         component: () => import(/* webpackChunkName: "product" */ './views/product/ProductList')
     },
+    {
+        path: '/sale',
+        component: () => import(/* webpackChunkName: "sale" */ './views/sale/SaleEntry')
+    },
+    {
+        path: '/shop-settings',
+        component: () => import(/* webpackChunkName: "shop-settings" */ './views/setting/ShopSettings')
+    },
 ]

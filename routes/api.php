@@ -1,5 +1,7 @@
 <?php
- 
+
+use App\Http\Controllers\SettingController;
+use App\Http\Controllers\SettingsController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\PatientController;
@@ -37,3 +39,8 @@ Route::post('/get_products', [ProductController::class, 'getProducts']);
 Route::post('/add_product', [ProductController::class, 'addProduct']);
 Route::post('/update_product', [ProductController::class, 'updateProduct']);
 Route::post('/delete_product', [ProductController::class, 'deleteProduct']);
+
+
+// setting
+Route::get('/get_settings', [SettingController::class, 'getSettings']);
+Route::post('/update_settings', [SettingController::class, 'updateSettings']);

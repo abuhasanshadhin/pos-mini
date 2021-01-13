@@ -2,10 +2,7 @@
     <div>
         <transition name="scale">
             <div class="custom-modal" v-if="isModalShow">
-                <div
-                    class="custom-modal-body col-md-6"
-                    style="min-height: 270px"
-                >
+                <div class="custom-modal-body col-md-6">
                     <div class="custom-modal-header">
                         <div class="clearfix">
                             <div class="custom-modal-title">
@@ -59,6 +56,8 @@
                             </div>
                         </div>
                     </div>
+
+                    <div class="custom-modal-footer"></div>
                 </div>
             </div>
         </transition>
@@ -84,5 +83,8 @@ export default {
     object-fit: contain;
     border: 2px solid #d2cfcf;
     margin-top: 20px;
+}
+.custom-modal-content {
+    min-height: 210px;
 }
 </style>

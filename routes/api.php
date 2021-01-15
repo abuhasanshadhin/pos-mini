@@ -1,15 +1,17 @@
 <?php
 
-use App\Http\Controllers\SettingController;
-use App\Http\Controllers\SettingsController;
-use App\Http\Controllers\ProductController;
-use App\Http\Controllers\CategoryController;
-use App\Http\Controllers\PatientController;
-use App\Http\Controllers\DoctorScheduleController;
-use App\Http\Controllers\DoctorController;
-use App\Http\Controllers\DepartmentController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\SaleController;
+use App\Http\Controllers\UserController;
+use App\Http\Controllers\DoctorController;
+use App\Http\Controllers\PatientController;
+use App\Http\Controllers\ProductController;
+use App\Http\Controllers\SettingController;
+use App\Http\Controllers\CategoryController;
+use App\Http\Controllers\SettingsController;
+use App\Http\Controllers\DepartmentController;
+use App\Http\Controllers\DoctorScheduleController;
 
 /*
 |--------------------------------------------------------------------------
@@ -44,3 +46,15 @@ Route::post('/delete_product', [ProductController::class, 'deleteProduct']);
 // setting
 Route::get('/get_settings', [SettingController::class, 'getSettings']);
 Route::post('/update_settings', [SettingController::class, 'updateSettings']);
+
+
+// user
+Route::post('/get_users', [UserController::class, 'getUsers']);
+Route::post('/add_user', [UserController::class, 'addUser']);
+Route::post('/update_user', [UserController::class, 'updateUser']);
+Route::post('/delete_user', [UserController::class, 'deleteUser']);
+
+
+// sale
+Route::post('/get_sales', [SaleController::class, 'getSales']);
+Route::post('/add_sale', [SaleController::class, 'addSale']);

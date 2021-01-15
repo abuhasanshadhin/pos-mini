@@ -21,6 +21,17 @@
                     <form @submit.prevent="saveProduct" method="post">
                         <div class="custom-modal-content">
                             <div class="row">
+                                <div class="col-md-4 text-center">
+                                    <img
+                                        :src="
+                                            imagePreview
+                                                ? imagePreview
+                                                : notFoundImage
+                                        "
+                                        alt="Product Image Preview"
+                                        class="product-image-preview"
+                                    />
+                                </div>
                                 <div class="col-md-8">
                                     <div class="form-group">
                                         <label for="category"
@@ -88,11 +99,21 @@
                                             v-model.trim="productName"
                                             id="name"
                                             class="form-control"
+                                            required
                                         />
                                     </div>
                                     <div class="form-group">
                                         <label for="price"
-                                            >Price
+                                            >Price (<b>{{
+                                                $store.getters[
+                                                    "setting/settings"
+                                                ] != null
+                                                    ? $store.getters[
+                                                          "setting/settings"
+                                                      ].currency
+                                                    : ""
+                                            }}</b
+                                            >)
                                             <span class="text-danger"
                                                 >*</span
                                             ></label
@@ -102,6 +123,7 @@
                                             v-model.number="productPrice"
                                             id="price"
                                             class="form-control"
+                                            required
                                         />
                                     </div>
                                     <div class="form-group">
@@ -123,17 +145,6 @@
                                             class="form-control"
                                         />
                                     </div>
-                                </div>
-                                <div class="col-md-4 text-center">
-                                    <img
-                                        :src="
-                                            imagePreview
-                                                ? imagePreview
-                                                : notFoundImage
-                                        "
-                                        alt="Product Image Preview"
-                                        class="product-image-preview"
-                                    />
                                 </div>
                             </div>
                         </div>

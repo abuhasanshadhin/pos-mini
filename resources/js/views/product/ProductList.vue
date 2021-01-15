@@ -29,6 +29,13 @@
                     <template v-slot:[`sl`]="{ i, start }">{{
                         i + start + 1
                     }}</template>
+                    <template v-slot:[`price`]="{ item }">
+                        {{
+                            $store.getters["setting/settings"] != null
+                                ? $store.getters["setting/settings"].currency
+                                : ""
+                        }}{{ item.price }}</template
+                    >
                     <template v-slot:[`image`]="{ item }">
                         <template v-if="item.image">
                             <img

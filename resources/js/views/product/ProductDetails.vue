@@ -45,7 +45,17 @@
                                     <tr>
                                         <th>Price</th>
                                         <th>:</th>
-                                        <td>{{ data.price }}</td>
+                                        <td>
+                                            {{
+                                                $store.getters[
+                                                    "setting/settings"
+                                                ] != null
+                                                    ? $store.getters[
+                                                          "setting/settings"
+                                                      ].currency
+                                                    : ""
+                                            }}{{ data.price }}
+                                        </td>
                                     </tr>
                                     <tr>
                                         <th>Description</th>

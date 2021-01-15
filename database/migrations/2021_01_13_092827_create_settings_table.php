@@ -16,6 +16,8 @@ class CreateSettingsTable extends Migration
         Schema::create('settings', function (Blueprint $table) {
             $table->increments('id');
             $table->string('shop_name')->default('ABC Store.');
+            $table->string('currency_name')->default('US Dollar');
+            $table->string('currency')->default('$');
             $table->decimal('discount', 8, 2)->nullable();
             $table->decimal('tax', 8, 2)->nullable();
             $table->timestamps();

@@ -7,12 +7,14 @@ import store from './store'
 import vSelect from 'vue-select'
 import DatePicker from 'vue2-datepicker'
 import izitoast from 'izitoast'
+import excel from 'vue-excel-export'
 
 import 'vue-select/dist/vue-select.css'
 import 'vue2-datepicker/index.css'
 import 'izitoast/dist/css/iziToast.min.css'
 
 Vue.use(VueRouter)
+Vue.use(excel)
 
 Vue.component('v-select', vSelect)
 Vue.component('date-picker', DatePicker)

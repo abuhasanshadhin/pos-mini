@@ -30,6 +30,7 @@
                                     v-model.trim="categoryName"
                                     id="name"
                                     class="form-control"
+                                    required
                                 />
                             </div>
                         </div>

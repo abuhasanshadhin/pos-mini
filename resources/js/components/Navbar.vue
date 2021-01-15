@@ -4,6 +4,13 @@
             class="navbar navbar-expand navbar-light bg-white topbar mb-4 sticky-top shadow"
         >
             <!-- Topbar Navbar -->
+            <h4 class="font-weight-bold text-uppercase text-primary ml-auto">
+                {{
+                    $store.getters["setting/settings"] != null
+                        ? $store.getters["setting/settings"].shop_name
+                        : ""
+                }}
+            </h4>
             <ul class="navbar-nav ml-auto">
                 <div class="topbar-divider d-none d-sm-block"></div>
 

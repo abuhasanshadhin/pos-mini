@@ -94,19 +94,29 @@ export default {
                     icon: "fa fa-sitemap",
                 },
                 {
+                    text: "Sale Report",
+                    link: "/sale-report",
+                    icon: "fa fa-list",
+                },
+                {
                     text: "Category",
                     link: "/category",
-                    icon: "fa fa-sitemap",
+                    icon: "fa fa-list",
                 },
                 {
                     text: "Product",
                     link: "/product",
-                    icon: "fa fa-sitemap",
+                    icon: "fa fa-list",
                 },
                 {
                     text: "Settings",
                     link: "/shop-settings",
                     icon: "fa fa-cog",
+                },
+                {
+                    text: "User",
+                    link: "/user",
+                    icon: "fa fa-users",
                 },
                 // {
                 //     text: "Appointment",

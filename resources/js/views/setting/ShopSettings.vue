@@ -25,14 +25,35 @@
                                         v-model.trim="settings.shop_name"
                                         id="name"
                                         class="form-control"
+                                        required
+                                    />
+                                </div>
+                            </div>
+
+                            <div class="form-group row">
+                                <label for="name" class="col-md-3"
+                                    >Currency
+                                    <span class="text-danger">*</span></label
+                                >
+                                <div class="col-md-7">
+                                    <v-select
+                                        :options="commonCurrencies"
+                                        label="name"
+                                        v-model="selectedCurrency"
+                                    ></v-select>
+                                </div>
+                                <div class="col-md-2 pl-0">
+                                    <input
+                                        type="text"
+                                        v-model.trim="settings.currency"
+                                        class="form-control text-center"
                                     />
                                 </div>
                             </div>
 
                             <div class="form-group row">
                                 <label for="discount" class="col-md-3"
-                                    >Discount (%)
-                                    <span class="text-danger">*</span></label
+                                    >Discount (%)</label
                                 >
                                 <div class="col-md-9">
                                     <input
@@ -48,8 +69,7 @@
 
                             <div class="form-group row">
                                 <label for="tax" class="col-md-3"
-                                    >Tax (%)
-                                    <span class="text-danger">*</span></label
+                                    >Tax (%)</label
                                 >
                                 <div class="col-md-9">
                                     <input
@@ -95,11 +115,17 @@
 </template>
 
 <script>
+import currencyList from "./common_currency";
+
 export default {
     data() {
         return {
+            commonCurrencies: [],
+            selectedCurrency: null,
             settings: {
                 shop_name: "",
+                currency_name: "",
+                currency: "",
                 discount: 0,
                 tax: 0,
             },
@@ -107,20 +133,44 @@ export default {
             btnDisabled: false,
         };
     },
+    watch: {
+        selectedCurrency(currency) {
+            if (currency == null) return;
+            this.settings.currency_name = currency.name;
+            this.settings.currency = currency.symbol_native;
+        },
+    },
     created() {
+        if (currencyList.currencies.length) {
+            this.commonCurrencies = currencyList.currencies;
+        }
+
         this.loadSetting();
     },
     methods: {
         async loadSetting() {
             await this.$store.dispatch("setting/getSettings");
             let _settings = this.$store.getters["setting/settings"];
-            Object.keys(this.settings).map(
-                (k) => (this.settings[k] = _settings[k])
-            );
+            this.settings.shop_name = _settings.shop_name;
+            this.settings.discount = _settings.discount
+                ? _settings.discount
+                : 0;
+            this.settings.tax = _settings.tax ? _settings.tax : 0;
+
+            this.commonCurrencies.forEach((item) => {
+                if (item.name == _settings.currency_name) {
+                    this.selectedCurrency = item;
+                }
+            });
         },
         async saveShopSettings() {
             if (!this.settings.shop_name) {
                 snackbar.error("Shop name is required", "topRight");
+                return;
+            }
+
+            if (!this.settings.currency) {
+                snackbar.error("Currency is required", "topRight");
                 return;
             }
 

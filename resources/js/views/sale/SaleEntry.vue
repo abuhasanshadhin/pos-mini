@@ -46,7 +46,17 @@
                                             alt=""
                                         />
                                         <h5>{{ product.name }}</h5>
-                                        <h6>{{ product.price }}</h6>
+                                        <h6>
+                                            {{
+                                                $store.getters[
+                                                    "setting/settings"
+                                                ] != null
+                                                    ? $store.getters[
+                                                          "setting/settings"
+                                                      ].currency
+                                                    : ""
+                                            }}{{ product.price }}
+                                        </h6>
                                         <div
                                             v-if="itemExistCheck(product.id)"
                                             class="overlay"
@@ -110,6 +120,15 @@
                                                         </h6>
                                                         <h6>
                                                             {{
+                                                                $store.getters[
+                                                                    "setting/settings"
+                                                                ] != null
+                                                                    ? $store
+                                                                          .getters[
+                                                                          "setting/settings"
+                                                                      ].currency
+                                                                    : ""
+                                                            }}{{
                                                                 item.product_price
                                                             }}
                                                         </h6>
@@ -153,6 +172,14 @@
                                                     class="font-weight-bold text-right"
                                                 >
                                                     {{
+                                                        $store.getters[
+                                                            "setting/settings"
+                                                        ] != null
+                                                            ? $store.getters[
+                                                                  "setting/settings"
+                                                              ].currency
+                                                            : ""
+                                                    }}{{
                                                         (
                                                             item.product_price *
                                                             item.product_qty
@@ -177,7 +204,17 @@
                             <tr>
                                 <td>Subtotal</td>
                                 <td class="text-right">
-                                    {{ calculateSubTotal.toFixed(2) }}
+                                    <b
+                                        >{{
+                                            $store.getters[
+                                                "setting/settings"
+                                            ] != null
+                                                ? $store.getters[
+                                                      "setting/settings"
+                                                  ].currency
+                                                : ""
+                                        }}{{ calculateSubTotal.toFixed(2) }}</b
+                                    >
                                 </td>
                             </tr>
                             <tr>
@@ -185,7 +222,19 @@
                                     Discount (<b>{{ getDiscountPercent }}</b> %)
                                 </td>
                                 <td class="text-right">
-                                    {{ calculateDiscountAmount.toFixed(2) }}
+                                    <b
+                                        >{{
+                                            $store.getters[
+                                                "setting/settings"
+                                            ] != null
+                                                ? $store.getters[
+                                                      "setting/settings"
+                                                  ].currency
+                                                : ""
+                                        }}{{
+                                            calculateDiscountAmount.toFixed(2)
+                                        }}</b
+                                    >
                                 </td>
                             </tr>
                             <tr>
@@ -193,25 +242,48 @@
                                     Tax (<b>{{ getTaxPercent }}</b> %)
                                 </td>
                                 <td class="text-right">
-                                    {{ calculateTaxAmount.toFixed(2) }}
+                                    <b>
+                                        {{
+                                            $store.getters[
+                                                "setting/settings"
+                                            ] != null
+                                                ? $store.getters[
+                                                      "setting/settings"
+                                                  ].currency
+                                                : ""
+                                        }}{{ calculateTaxAmount.toFixed(2) }}
+                                    </b>
                                 </td>
                             </tr>
                             <tr>
                                 <td class="font-weight-bold">Grand Total</td>
                                 <td class="text-right">
-                                    {{ calculateGrandTotal.toFixed(2) }}
+                                    <b
+                                        >{{
+                                            $store.getters[
+                                                "setting/settings"
+                                            ] != null
+                                                ? $store.getters[
+                                                      "setting/settings"
+                                                  ].currency
+                                                : ""
+                                        }}{{
+                                            calculateGrandTotal.toFixed(2)
+                                        }}</b
+                                    >
                                 </td>
                             </tr>
                         </table>
                         <div class="clearfix">
                             <button
-                                @click.prevent="saleCancel"
+                                @click.prevent="resetSale"
                                 type="button"
                                 class="btn btn-dark px-5 float-left"
                             >
                                 <i class="fa fa-minus-circle"></i> Cancel
                             </button>
                             <button
+                                @click.prevent="saveSale"
                                 type="button"
                                 class="btn btn-primary px-5 float-right"
                             >
@@ -222,20 +294,27 @@
                 </div>
             </div>
         </div>
+
+        <invoice ref="invoice" :data="currentSaleInfo"></invoice>
     </div>
 </template>
 
 <script>
+import Invoice from "./Invoice";
+
 export default {
+    components: { Invoice },
     data() {
         return {
             cart: [],
             subTotal: 0,
             discountAmount: 0,
             taxAmount: 0,
+            grandTotal: 0,
             categoryId: null,
             publicPath: window.publicPath,
             notFoundImage: `${window.publicPath}/images/image-not-available.png`,
+            currentSaleInfo: null,
         };
     },
     computed: {
@@ -260,6 +339,7 @@ export default {
                 this.subTotal = 0;
                 this.discountAmount = 0;
                 this.taxAmount = 0;
+                this.grandTotal = 0;
             }
             return total;
         },
@@ -298,7 +378,9 @@ export default {
             }
         },
         calculateGrandTotal() {
-            return this.subTotal + this.taxAmount - this.discountAmount;
+            let total = this.subTotal + this.taxAmount - this.discountAmount;
+            this.grandTotal = total;
+            return total;
         },
         getDiscountPercent() {
             let settings = this.$store.getters["setting/settings"];
@@ -314,11 +396,34 @@ export default {
         this.$store.dispatch("product/getProducts");
     },
     methods: {
-        saleCancel() {
+        async saveSale() {
+            if (!this.cart.length) {
+                snackbar.warning("Cart must not be empty", "topRight");
+            } else {
+                let res = await this.$store.dispatch("sale/processSale", {
+                    url: "add_sale",
+                    data: {
+                        cart: this.cart,
+                        subtotal: this.subTotal,
+                        discount_amount: this.discountAmount,
+                        tax_amount: this.taxAmount,
+                        grand_total: this.grandTotal,
+                    },
+                });
+
+                if (res.isSuccess) {
+                    this.$refs.invoice.isModalShow = true;
+                    this.currentSaleInfo = res.sale;
+                    this.resetSale();
+                }
+            }
+        },
+        resetSale() {
             this.cart = [];
             this.subTotal = 0;
             this.discountAmount = 0;
             this.taxAmount = 0;
+            this.grandTotal = 0;
             this.categoryId = null;
         },
         removeCartItem(index) {
@@ -382,6 +487,7 @@ export default {
         margin-bottom: 5px;
         cursor: pointer;
         font-size: 14px;
+        user-select: none;
     }
 }
 .product-list {

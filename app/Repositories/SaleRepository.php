@@ -64,7 +64,7 @@ class SaleRepository
         try {
             $saleData = $req->except('cart');
             $saleData['invoice_number'] = $this->generateCode('Sale', 'INV');
-            $saleData['created_by'] = 1;
+            $saleData['created_by'] = app('currentUserId');
 
             $sale = Sale::create($saleData);
 

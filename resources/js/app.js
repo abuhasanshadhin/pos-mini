@@ -1,6 +1,6 @@
 import Vue from 'vue'
 import VueRouter from 'vue-router'
-import axios from 'axios'
+import Axios from 'axios'
 import App from './views/App'
 import routes from './routes'
 import store from './store'
@@ -23,7 +23,10 @@ let domain = window.location.origin + '/pos-mini'
 let apiBaseURL = `${domain}/api/`
 window.publicPath = `${domain}/public`
 
-window.axios = axios.create({ baseURL: apiBaseURL })
+window.axios = Axios.create({ baseURL: apiBaseURL })
+
+const token = localStorage.getItem('_token')
+if (token) axios.defaults.headers.common['Authorization'] = token
 
 window.snackbar = {
     success: (msg, position) => {

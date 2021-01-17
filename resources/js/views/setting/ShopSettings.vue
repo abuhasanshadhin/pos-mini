@@ -88,14 +88,14 @@
                                     type="button"
                                     @click.prevent="resetForm"
                                     class="btn btn-dark"
-                                    :disabled="btnDisabled"
+                                    :disabled="loading"
                                 >
                                     <i class="fa fa-undo"></i> Reset
                                 </button>
                                 <button
                                     type="submit"
                                     class="btn btn-primary"
-                                    :disabled="btnDisabled"
+                                    :disabled="loading"
                                 >
                                     <i
                                         v-if="loading"
@@ -130,7 +130,6 @@ export default {
                 tax: 0,
             },
             loading: false,
-            btnDisabled: false,
         };
     },
     watch: {
@@ -174,7 +173,7 @@ export default {
                 return;
             }
 
-            this.loading = this.btnDisabled = true;
+            this.loading = true;
 
             let res = await this.$store.dispatch("setting/processSetting", {
                 url: "update_settings",
@@ -183,7 +182,7 @@ export default {
 
             if (res) {
                 this.loadSetting();
-                this.loading = this.btnDisabled = false;
+                this.loading = false;
             }
         },
         resetForm() {

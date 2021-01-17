@@ -85,12 +85,18 @@
                                 type="submit"
                                 class="btn btn-primary btn-sm"
                             >
-                                Filter
+                                <i
+                                    v-if="$store.getters['sale/loading']"
+                                    class="fa fa-spinner fa-spin"
+                                    :disabled="$store.getters['sale/loading']"
+                                ></i>
+                                <template v-else>Filter</template>
                             </button>
                             <button
                                 @click.prevent="resetForm"
                                 type="button"
                                 class="btn btn-dark btn-sm"
+                                :disabled="$store.getters['sale/loading']"
                             >
                                 Reset
                             </button>

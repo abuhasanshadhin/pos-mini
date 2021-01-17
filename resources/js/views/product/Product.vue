@@ -155,14 +155,14 @@
                                 @click.prevent="resetForm"
                                 v-if="!editId"
                                 class="btn btn-dark"
-                                :disabled="btnDisabled"
+                                :disabled="loading"
                             >
                                 <i class="fa fa-undo"></i> Reset
                             </button>
                             <button
                                 type="submit"
                                 class="btn btn-primary"
-                                :disabled="btnDisabled"
+                                :disabled="loading"
                             >
                                 <i
                                     v-if="loading"
@@ -200,7 +200,6 @@ export default {
             productDescription: "",
             productImage: null,
             loading: false,
-            btnDisabled: false,
             editId: null,
             imagePreview: null,
             notFoundImage: `${window.publicPath}/images/image-not-available.png`,
@@ -250,7 +249,7 @@ export default {
             } else if (!this.productPrice) {
                 snackbar.warning("The price field is required", "topRight");
             } else {
-                this.btnDisabled = this.loading = true;
+                this.loading = true;
 
                 let product = {
                     category_id: this.selectedCategory.id,
@@ -299,7 +298,7 @@ export default {
                         this.isModalShow = false;
                     }
                 }
-                this.btnDisabled = this.loading = false;
+                this.loading = false;
             }
         },
     },

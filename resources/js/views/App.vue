@@ -1,38 +1,6 @@
 <template>
     <div>
-        <div id="wrapper">
-            <!-- Sidebar -->
-            <side-bar></side-bar>
-
-            <div id="content-wrapper" class="d-flex flex-column">
-                <div id="content">
-                    <!-- Navbar -->
-                    <nav-bar></nav-bar>
-
-                    <div class="container-fluid">
-                        <!-- Router View -->
-                        <router-view></router-view>
-                    </div>
-                </div>
-
-                <footer class="sticky-footer bg-white">
-                    <div class="container my-auto">
-                        <div class="copyright text-center my-auto">
-                            <span
-                                >Copyright &copy;
-                                {{
-                                    $store.getters["setting/settings"] != null
-                                        ? $store.getters["setting/settings"]
-                                              .shop_name
-                                        : ""
-                                }}
-                                - {{ new Date().getFullYear() }}</span
-                            >
-                        </div>
-                    </div>
-                </footer>
-            </div>
-        </div>
+        <router-view></router-view>
         <div v-if="!isOnLine" class="access-denied">
             <div class="message-body">
                 <h1>No internet</h1>
@@ -46,25 +14,18 @@
 </template>
 
 <script>
-import Sidebar from "../components/Sidebar";
-import Navbar from "../components/Navbar";
-
 export default {
-    components: {
-        SideBar: Sidebar,
-        NavBar: Navbar,
-    },
     data() {
         return {
             isOnLine: true,
         };
     },
     created() {
-        this.$store.dispatch("setting/getSettings");
         setInterval(() => {
             // this.isOnLine = navigator.onLine;
         }, 1);
     },
+    methods: {},
 };
 </script>
 

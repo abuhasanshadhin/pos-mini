@@ -29,7 +29,7 @@ export default {
             let isSuccess = false
             await axios.post(payload.url, payload.data).then(res => {
                 isSuccess = true
-                context.dispatch('getUsers')
+                if (!payload.user) context.dispatch('getUsers')
                 snackbar.success(res.data.message)
             }).catch(e => snackbar.error(e.response.data.message))
             return isSuccess

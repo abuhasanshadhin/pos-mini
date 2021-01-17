@@ -41,14 +41,14 @@
                                 @click.prevent="resetForm"
                                 v-if="!editId"
                                 class="btn btn-dark"
-                                :disabled="btnDisabled"
+                                :disabled="loading"
                             >
                                 <i class="fa fa-undo"></i> Reset
                             </button>
                             <button
                                 type="submit"
                                 class="btn btn-primary"
-                                :disabled="btnDisabled"
+                                :disabled="loading"
                             >
                                 <i
                                     v-if="loading"
@@ -75,7 +75,6 @@ export default {
             isModalShow: false,
             categoryName: "",
             loading: false,
-            btnDisabled: false,
             editId: null,
         };
     },
@@ -95,7 +94,7 @@ export default {
             if (!this.categoryName) {
                 snackbar.warning("Category name is required", "topRight");
             } else {
-                this.btnDisabled = this.loading = true;
+                this.loading = true;
                 if (this.editId == null) {
                     let res = await this.$store.dispatch(
                         "category/processCategory",
@@ -121,7 +120,7 @@ export default {
                         this.isModalShow = false;
                     }
                 }
-                this.btnDisabled = this.loading = false;
+                this.loading = false;
             }
         },
     },

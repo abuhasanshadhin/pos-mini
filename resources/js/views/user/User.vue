@@ -102,14 +102,14 @@
                                 @click.prevent="resetForm"
                                 v-if="!editId"
                                 class="btn btn-dark"
-                                :disabled="btnDisabled"
+                                :disabled="loading"
                             >
                                 <i class="fa fa-undo"></i> Reset
                             </button>
                             <button
                                 type="submit"
                                 class="btn btn-primary"
-                                :disabled="btnDisabled"
+                                :disabled="loading"
                             >
                                 <i
                                     v-if="loading"
@@ -142,7 +142,6 @@ export default {
                 role: "",
             },
             loading: false,
-            btnDisabled: false,
             editId: null,
         };
     },
@@ -170,7 +169,7 @@ export default {
             } else if (!this.user.role) {
                 snackbar.error("Role is required", "toRight");
             } else {
-                this.btnDisabled = this.loading = true;
+                this.loading = true;
                 if (this.editId == null) {
                     let res = await this.$store.dispatch("user/processUser", {
                         url: "add_user",
@@ -190,7 +189,7 @@ export default {
                         this.isModalShow = false;
                     }
                 }
-                this.btnDisabled = this.loading = false;
+                this.loading = false;
             }
         },
     },

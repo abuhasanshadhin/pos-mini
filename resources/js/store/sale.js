@@ -39,7 +39,6 @@ export default {
             await axios.post(payload.url, payload.data).then(res => {
                 _res.isSuccess = true
                 _res.sale = res.data.sale
-                context.dispatch('getSales')
                 snackbar.success(res.data.message)
             }).catch(e => snackbar.error(e.response.data.message))
             return _res

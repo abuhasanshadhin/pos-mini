@@ -123,6 +123,8 @@ return [
 
     'cipher' => 'AES-256-CBC',
 
+    'tokenKey' => env('TOKEN_KEY', 'Secret1123'),
+
     /*
     |--------------------------------------------------------------------------
     | Autoloaded Service Providers

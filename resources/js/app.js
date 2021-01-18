@@ -19,7 +19,7 @@ Vue.use(excel)
 Vue.component('v-select', vSelect)
 Vue.component('date-picker', DatePicker)
 
-let domain = window.location.origin + '/pos-mini'
+let domain = window.location.origin
 let apiBaseURL = `${domain}/api/`
 window.publicPath = `${domain}/public`
 
@@ -53,7 +53,7 @@ window.snackbar = {
 }
 
 const router = new VueRouter({
-    base: 'pos-mini',
+    base: '/',
     routes,
     mode: 'history'
 })

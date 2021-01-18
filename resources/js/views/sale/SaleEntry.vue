@@ -279,6 +279,7 @@
                                 @click.prevent="resetSale"
                                 type="button"
                                 class="btn btn-dark px-5 float-left"
+                                :disabled="loading"
                             >
                                 <i class="fa fa-minus-circle"></i> Cancel
                             </button>
@@ -286,8 +287,15 @@
                                 @click.prevent="saveSale"
                                 type="button"
                                 class="btn btn-primary px-5 float-right"
+                                :disabled="loading"
                             >
-                                <i class="fa fa-money-bill-wave"></i> Pay
+                                <template v-if="loading">
+                                    <i class="fa fa-spinner fa-spin"></i>
+                                </template>
+                                <template v-else
+                                    ><i class="fa fa-money-bill-wave"></i>
+                                    Pay</template
+                                >
                             </button>
                         </div>
                     </div>
@@ -315,6 +323,7 @@ export default {
             publicPath: window.publicPath,
             notFoundImage: `${window.publicPath}/images/image-not-available.png`,
             currentSaleInfo: null,
+            loading: false,
         };
     },
     computed: {
@@ -400,22 +409,26 @@ export default {
             if (!this.cart.length) {
                 snackbar.warning("Cart must not be empty", "topRight");
             } else {
-                let res = await this.$store.dispatch("sale/processSale", {
-                    url: "add_sale",
-                    data: {
-                        cart: this.cart,
-                        subtotal: this.subTotal,
-                        discount_amount: this.discountAmount,
-                        tax_amount: this.taxAmount,
-                        grand_total: this.grandTotal,
-                    },
-                });
+                this.loading = true;
 
-                if (res.isSuccess) {
-                    this.$refs.invoice.isModalShow = true;
-                    this.currentSaleInfo = res.sale;
-                    this.resetSale();
-                }
+                // let res = await this.$store.dispatch("sale/processSale", {
+                //     url: "add_sale",
+                //     data: {
+                //         cart: this.cart,
+                //         subtotal: this.subTotal,
+                //         discount_amount: this.discountAmount,
+                //         tax_amount: this.taxAmount,
+                //         grand_total: this.grandTotal,
+                //     },
+                // });
+
+                // if (res.isSuccess) {
+                //     this.$refs.invoice.isModalShow = true;
+                //     this.currentSaleInfo = res.sale;
+                //     this.resetSale();
+                // }
+
+                // this.loading = false;
             }
         },
         resetSale() {

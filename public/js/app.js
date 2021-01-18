@@ -182,7 +182,7 @@
 /******/ 	__webpack_require__.o = function(object, property) { return Object.prototype.hasOwnProperty.call(object, property); };
 /******/
 /******/ 	// __webpack_public_path__
-/******/ 	__webpack_require__.p = "/pos-mini/public/";
+/******/ 	__webpack_require__.p = "public/";
 /******/
 /******/ 	// on error function for async loading
 /******/ 	__webpack_require__.oe = function(err) { console.error(err); throw err; };
@@ -27124,7 +27124,7 @@ vue__WEBPACK_IMPORTED_MODULE_0___default.a.use(vue_router__WEBPACK_IMPORTED_MODU
 vue__WEBPACK_IMPORTED_MODULE_0___default.a.use(vue_excel_export__WEBPACK_IMPORTED_MODULE_9__["default"]);
 vue__WEBPACK_IMPORTED_MODULE_0___default.a.component('v-select', vue_select__WEBPACK_IMPORTED_MODULE_6___default.a);
 vue__WEBPACK_IMPORTED_MODULE_0___default.a.component('date-picker', vue2_datepicker__WEBPACK_IMPORTED_MODULE_7__["default"]);
-var domain = window.location.origin + '/pos-mini';
+var domain = window.location.origin;
 var apiBaseURL = "".concat(domain, "/api/");
 window.publicPath = "".concat(domain, "/public");
 window.axios = axios__WEBPACK_IMPORTED_MODULE_2___default.a.create({
@@ -27156,7 +27156,7 @@ window.snackbar = {
   }
 };
 var router = new vue_router__WEBPACK_IMPORTED_MODULE_1__["default"]({
-  base: 'pos-mini',
+  base: '/',
   routes: _routes__WEBPACK_IMPORTED_MODULE_4__["default"],
   mode: 'history'
 });

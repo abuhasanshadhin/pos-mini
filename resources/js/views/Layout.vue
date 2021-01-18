@@ -30,7 +30,7 @@
                             >
                         </div>
                         <div class="float-right">
-                            Develop By @
+                            Developed By ❤️
                             <span class="text-primary">DevClub</span>
                         </div>
                     </div>

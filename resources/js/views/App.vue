@@ -1,6 +1,7 @@
 <template>
     <div>
         <router-view></router-view>
+
         <div v-if="!isOnLine" class="access-denied">
             <div class="message-body">
                 <h1>No internet</h1>

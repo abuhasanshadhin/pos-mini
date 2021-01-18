@@ -1,6 +1,7 @@
 {
     "/js/app.js": "/js/app.js",
     "/css/app.css": "/css/app.css",
+    "/js/chunks/account-edit.js": "/js/chunks/account-edit.js",
     "/js/chunks/category.js": "/js/chunks/category.js",
     "/js/chunks/category~product.js": "/js/chunks/category~product.js",
     "/js/chunks/category~product~user.js": "/js/chunks/category~product~user.js",
@@ -13,7 +14,5 @@
     "/js/chunks/sale~sale-report.js": "/js/chunks/sale~sale-report.js",
     "/js/chunks/shop-settings.js": "/js/chunks/shop-settings.js",
     "/js/chunks/user.js": "/js/chunks/user.js",
-    "/js/chunks/vendors~sale-report.js": "/js/chunks/vendors~sale-report.js",
-    "/js/chunks/404.js": "/js/chunks/404.js",
-    "/js/chunks/account-edit.js": "/js/chunks/account-edit.js"
+    "/js/chunks/vendors~sale-report.js": "/js/chunks/vendors~sale-report.js"
 }

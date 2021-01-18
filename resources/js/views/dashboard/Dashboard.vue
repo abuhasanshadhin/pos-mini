@@ -165,8 +165,11 @@
                         </h6>
                     </div>
                     <!-- Card Body -->
-                    <div class="card-body">
-                        <div class="table-responsive">
+                    <div class="card-body" style="min-height: 287px">
+                        <div
+                            v-if="recentTransaction.length"
+                            class="table-responsive"
+                        >
                             <table class="table">
                                 <thead>
                                     <tr>
@@ -205,6 +208,9 @@
                                 </tbody>
                             </table>
                         </div>
+                        <div v-else class="text-center font-italic mt-5">
+                            No data found
+                        </div>
                     </div>
                 </div>
             </div>
@@ -233,12 +239,15 @@ export default {
         },
     },
     async created() {
+        for (let i = 0; i < 7; i++) {
+            this.earningOverview.push(["-", 0]);
+        }
         await this.$store.dispatch("getDashboardData");
         let dd = this.$store.getters["dashboardData"];
         if (dd != null) {
             let _lastData = dd.last_seven_days_sale;
-            let _c = this.earningOverview.concat(_lastData);
-            this.earningOverview = _c;
+            let header = [["Day", "Sales"]];
+            this.earningOverview = header.concat(_lastData);
         }
     },
     methods: {},

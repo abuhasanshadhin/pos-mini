@@ -27199,7 +27199,13 @@ function _guard() {
         switch (_context.prev = _context.next) {
           case 0:
             token = localStorage.getItem('_token');
-            _context.next = 3;
+
+            if (!token) {
+              _context.next = 4;
+              break;
+            }
+
+            _context.next = 4;
             return axios.get('check_auth').then(function () {
               return null;
             })["catch"](function (e) {
@@ -27207,14 +27213,14 @@ function _guard() {
               localStorage.removeItem('_token');
             });
 
-          case 3:
+          case 4:
             if (!token) {
               next('/');
             } else {
               next();
             }
 
-          case 4:
+          case 5:
           case "end":
             return _context.stop();
         }

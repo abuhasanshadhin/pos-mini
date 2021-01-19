@@ -118,7 +118,7 @@ footer {
     top: 50%;
     transform: translateY(-50%);
     color: #ffffff;
-    background: #0c638c;
+    background: #1848d8;
     padding: 5px 10px;
     z-index: 99999;
     width: 35px;

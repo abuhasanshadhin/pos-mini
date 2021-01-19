@@ -15,6 +15,23 @@
                     </div>
                 </div>
 
+                <div v-if="$store.getters['auth/user']" class="username">
+                    <i class="fa fa-user-circle"></i>
+                    {{ $store.getters["auth/user"].name }}
+                    <span
+                        v-if="$store.getters['auth/user'].role == 1"
+                        class="small"
+                    >
+                        (Admin)
+                    </span>
+                    <span
+                        v-if="$store.getters['auth/user'].role == 2"
+                        class="small"
+                    >
+                        (Cashier)
+                    </span>
+                </div>
+
                 <footer class="sticky-footer bg-white">
                     <div class="container">
                         <div class="float-left">
@@ -94,5 +111,24 @@ export default {
 }
 footer {
     font-size: 14px;
+}
+.username {
+    position: fixed;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #ffffff;
+    background: #0c638c;
+    padding: 5px 10px;
+    z-index: 99999;
+    width: 35px;
+    height: 34px;
+    overflow: hidden;
+    border-top-left-radius: 20px;
+    border-bottom-left-radius: 20px;
+}
+.username:hover {
+    width: unset;
+    height: auto;
 }
 </style>

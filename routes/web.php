@@ -13,6 +13,5 @@ use Illuminate\Support\Facades\Route;
 |
 */
 
-Route::view('/create-user', 'first_user');
 
 Route::view('{any}', 'master')->where('any', '.*');

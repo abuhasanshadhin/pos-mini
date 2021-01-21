@@ -411,24 +411,24 @@ export default {
             } else {
                 this.loading = true;
 
-                // let res = await this.$store.dispatch("sale/processSale", {
-                //     url: "add_sale",
-                //     data: {
-                //         cart: this.cart,
-                //         subtotal: this.subTotal,
-                //         discount_amount: this.discountAmount,
-                //         tax_amount: this.taxAmount,
-                //         grand_total: this.grandTotal,
-                //     },
-                // });
+                let res = await this.$store.dispatch("sale/processSale", {
+                    url: "add_sale",
+                    data: {
+                        cart: this.cart,
+                        subtotal: this.subTotal,
+                        discount_amount: this.discountAmount,
+                        tax_amount: this.taxAmount,
+                        grand_total: this.grandTotal,
+                    },
+                });
 
-                // if (res.isSuccess) {
-                //     this.$refs.invoice.isModalShow = true;
-                //     this.currentSaleInfo = res.sale;
-                //     this.resetSale();
-                // }
+                if (res.isSuccess) {
+                    this.$refs.invoice.isModalShow = true;
+                    this.currentSaleInfo = res.sale;
+                    this.resetSale();
+                }
 
-                // this.loading = false;
+                this.loading = false;
             }
         },
         resetSale() {

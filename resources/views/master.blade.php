@@ -6,7 +6,7 @@
 
         <title>Laravel</title>
 
-        <link rel="shortcut icon" href="{{ asssecure_assetet('favicon.ico') }}" type="image/x-icon">
+        <link rel="shortcut icon" href="{{ secure_asset('favicon.ico') }}" type="image/x-icon">
 
         <link rel="stylesheet" href="{{ secure_asset('public/fontAwesome/css/all.min.css') }}">
         <link rel="stylesheet" href="{{ secure_asset('public/css/app.css') }}">

@@ -25,6 +25,7 @@ class DashboardController extends Controller
             $date = date('Y-m-d', strtotime("-{$i} day"));
             $dayName = date('l', strtotime($date));
             $daySales = Sale::whereDate('created_at', $date)->sum('grand_total');
+            $daySales = $daySales ? (int) $daySales : 0;
             $tempArray[] = [$dayName, $daySales];
         }
 

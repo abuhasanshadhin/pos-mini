@@ -84,11 +84,11 @@
                             <button
                                 type="submit"
                                 class="btn btn-primary btn-sm"
+                                :disabled="$store.getters['sale/loading']"
                             >
                                 <i
                                     v-if="$store.getters['sale/loading']"
                                     class="fa fa-spinner fa-spin"
-                                    :disabled="$store.getters['sale/loading']"
                                 ></i>
                                 <template v-else>Filter</template>
                             </button>

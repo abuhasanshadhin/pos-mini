@@ -1,14 +1,14 @@
 async function guard(to, from, next) {
     let token = localStorage.getItem('_token')
 
-    if (token) {
-        await axios.get('check_auth')
-            .then(() => null)
-            .catch(e => {
-                snackbar.error(e.response.data.message)
-                localStorage.removeItem('_token')
-            })
-    }
+    // if (token) {
+    //     await axios.get('check_auth')
+    //         .then(() => null)
+    //         .catch(e => {
+    //             snackbar.error(e.response.data.message)
+    //             localStorage.removeItem('_token')
+    //         })
+    // }
 
     if (!token) {
         next('/')

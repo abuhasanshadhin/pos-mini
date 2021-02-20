@@ -19,7 +19,7 @@
 
         <div id="app"></div>
 
-        {{-- <script src="{{ secure_asset('public/js/app.js') }}"></script> --}}
-        <script src="{{ asset('public/js/app.js') }}"></script>
+        <script src="{{ secure_asset('public/js/app.js') }}"></script>
+        {{-- <script src="{{ asset('public/js/app.js') }}"></script> --}}
     </body>
 </html>

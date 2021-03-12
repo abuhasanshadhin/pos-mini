@@ -1,1 +1,1225 @@
-(window.webpackJsonp=window.webpackJsonp||[]).push([[8],{12:function(t,s,e){"use strict";var n={props:["data"],data:function(){return{isModalShow:!1}},methods:{printInvoice:function(){var t=this;this.printById("printInvoice",(function(){return t.isModalShow=!1}))},printById:function(t,s){var e=window.open("","PRINT");return e.document.write("\n            <style>\n                .in-heading { margin: 20px 0 10px; font-size: 30px; }\n                .font-weight-bold { font-weight: bold; }\n                .text-left { text-align: left; }\n                .text-center { text-align: center; }\n                .text-right { text-align: right; }\n                .table { width: 100%; margin-bottom: 1rem; font-size: 18px; }\n                .table th, .table td { vertical-align: middle; border-top: 1px solid #e3e6f0; padding: 6px 0 3px; }\n                .border-bottom { border-bottom: 1px solid #e3e6f0; }\n                .table-borderless th, .table-borderless td { border: 0; }\n                .invoice-no { margin-bottom: 5px; font-size: 20px; }\n                .date { margin-bottom: 15px; font-size: 20px; }\n                .amount-head { width: 65%; font-size: 20px; }\n                @media print {\n                    div.print-footer {\n                        position: fixed;\n                        bottom: 0;\n                        left: 50%;\n                        transform: translateX(-50%);\n                    }\n                }\n            </style>\n        "),e.document.write('</head><body onload="loadHandler()">'),e.document.write(document.getElementById(t).innerHTML),e.document.write("</body></html>"),Boolean(window.chrome)?(e.document.execCommand("print"),e.close(),"function"==typeof s&&s()):(e.document.close(),e.focus(),e.print(),e.close(),"function"==typeof s&&s()),!0}}},a=(e(174),e(2)),r=Object(a.a)(n,(function(){var t=this,s=t.$createElement,e=t._self._c||s;return e("div",[e("transition",{attrs:{name:"scale"}},[t.isModalShow?e("div",{staticClass:"custom-modal"},[e("div",{staticClass:"custom-modal-body py-2 col-md-4"},[e("div",{staticClass:"custom-close",on:{click:function(s){t.isModalShow=!1}}},[e("i",{staticClass:"fa fa-times"})]),t._v(" "),e("div",{attrs:{id:"printInvoice"}},[e("h3",{staticClass:"font-weight-bold text-center mt-3 in-heading"},[t._v("\n                        INVOICE\n                    ")]),t._v(" "),e("div",{staticClass:"text-center"},[e("div",{staticClass:"font-weight-bold invoice-no"},[t._v("\n                            "+t._s(null!=t.data?t.data.invoice_number:"")+"\n                        ")]),t._v(" "),e("div",{staticClass:"date"},[t._v("\n                            "+t._s(null!=t.data?t.data.created_date:"")+"\n                        ")])]),t._v(" "),e("table",{staticClass:"table mt-3 border-bottom"},[e("thead",[e("tr",[e("th",{staticClass:"text-left"},[t._v("Product")]),t._v(" "),e("th",{staticClass:"text-center"},[t._v("Quantity")]),t._v(" "),e("th",{staticClass:"text-center"},[t._v("Unit Price")]),t._v(" "),e("th",{staticClass:"text-right"},[t._v("Total")])])]),t._v(" "),e("tbody",[t.data&&t.data.sale_details?t._l(t.data.sale_details,(function(s,n){return e("tr",{key:n},[e("td",[t._v(t._s(s.product_name))]),t._v(" "),e("td",{staticClass:"text-center"},[t._v("\n                                        "+t._s(s.quantity)+"\n                                    ")]),t._v(" "),e("td",{staticClass:"text-center"},[t._v("\n                                        "+t._s(null!=t.$store.getters["setting/settings"]?t.$store.getters["setting/settings"].currency:"")+t._s(s.product_price)+"\n                                    ")]),t._v(" "),e("td",{staticClass:"text-right"},[t._v("\n                                        "+t._s(null!=t.$store.getters["setting/settings"]?t.$store.getters["setting/settings"].currency:"")+t._s(parseFloat(s.product_price)*parseInt(s.quantity))+"\n                                    ")])])})):t._e()],2)]),t._v(" "),e("table",{staticClass:"table table-borderless text-right"},[e("tr",[e("th",{staticClass:"amount-head"},[t._v("Subtotal")]),t._v(" "),e("td",[e("b",[t._v(t._s(null!=t.$store.getters["setting/settings"]?t.$store.getters["setting/settings"].currency:"")+t._s(null!=t.data?t.data.subtotal:0))])])]),t._v(" "),e("tr",[e("th",{staticClass:"amount-head"},[t._v("Discount")]),t._v(" "),e("td",[e("b",[t._v(t._s(null!=t.$store.getters["setting/settings"]?t.$store.getters["setting/settings"].currency:"")+t._s(null!=t.data?t.data.discount_amount:0))])])]),t._v(" "),e("tr",[e("th",{staticClass:"amount-head"},[t._v("Tax")]),t._v(" "),e("td",[e("b",[t._v(t._s(null!=t.$store.getters["setting/settings"]?t.$store.getters["setting/settings"].currency:"")+t._s(null!=t.data?t.data.tax_amount:0))])])]),t._v(" "),e("tr",[e("th",{staticClass:"amount-head"},[t._v("Grand Total")]),t._v(" "),e("td",[e("b",[t._v(t._s(null!=t.$store.getters["setting/settings"]?t.$store.getters["setting/settings"].currency:"")+t._s(null!=t.data?t.data.grand_total:0))])])])]),t._v(" "),e("div",{staticClass:"print-footer d-none"},[e("div",{staticClass:"text-center"},[t._v("\n                            Copyright ©\n                            "+t._s(null!=t.$store.getters["setting/settings"]?t.$store.getters["setting/settings"].shop_name:"")+"\n                            - "+t._s((new Date).getFullYear())+"\n                        ")])])]),t._v(" "),e("div",{staticClass:"mt-3 mb-2"},[e("button",{staticClass:"btn btn-primary btn-block",attrs:{type:"button"},on:{click:function(s){return s.preventDefault(),t.printInvoice(s)}}},[e("i",{staticClass:"fa fa-print"}),t._v(" Print Invoice\n                    ")])])])]):t._e()])],1)}),[],!1,null,"37decf0e",null);s.a=r.exports},16:function(t,s,e){var n=e(175);"string"==typeof n&&(n=[[t.i,n,""]]);var a={hmr:!0,transform:void 0,insertInto:void 0};e(4)(n,a);n.locals&&(t.exports=n.locals)},174:function(t,s,e){"use strict";e(16)},175:function(t,s,e){(t.exports=e(3)(!1)).push([t.i,"\n.custom-close[data-v-37decf0e] {\n    position: absolute;\n    top: 0;\n    right: 10px;\n}\n.amount-head[data-v-37decf0e] {\n    width: 65%;\n}\n",""])},189:function(t,s,e){var n={"./af":23,"./af.js":23,"./ar":24,"./ar-dz":25,"./ar-dz.js":25,"./ar-kw":26,"./ar-kw.js":26,"./ar-ly":27,"./ar-ly.js":27,"./ar-ma":28,"./ar-ma.js":28,"./ar-sa":29,"./ar-sa.js":29,"./ar-tn":30,"./ar-tn.js":30,"./ar.js":24,"./az":31,"./az.js":31,"./be":32,"./be.js":32,"./bg":33,"./bg.js":33,"./bm":34,"./bm.js":34,"./bn":35,"./bn-bd":36,"./bn-bd.js":36,"./bn.js":35,"./bo":37,"./bo.js":37,"./br":38,"./br.js":38,"./bs":39,"./bs.js":39,"./ca":40,"./ca.js":40,"./cs":41,"./cs.js":41,"./cv":42,"./cv.js":42,"./cy":43,"./cy.js":43,"./da":44,"./da.js":44,"./de":45,"./de-at":46,"./de-at.js":46,"./de-ch":47,"./de-ch.js":47,"./de.js":45,"./dv":48,"./dv.js":48,"./el":49,"./el.js":49,"./en-au":50,"./en-au.js":50,"./en-ca":51,"./en-ca.js":51,"./en-gb":52,"./en-gb.js":52,"./en-ie":53,"./en-ie.js":53,"./en-il":54,"./en-il.js":54,"./en-in":55,"./en-in.js":55,"./en-nz":56,"./en-nz.js":56,"./en-sg":57,"./en-sg.js":57,"./eo":58,"./eo.js":58,"./es":59,"./es-do":60,"./es-do.js":60,"./es-mx":61,"./es-mx.js":61,"./es-us":62,"./es-us.js":62,"./es.js":59,"./et":63,"./et.js":63,"./eu":64,"./eu.js":64,"./fa":65,"./fa.js":65,"./fi":66,"./fi.js":66,"./fil":67,"./fil.js":67,"./fo":68,"./fo.js":68,"./fr":69,"./fr-ca":70,"./fr-ca.js":70,"./fr-ch":71,"./fr-ch.js":71,"./fr.js":69,"./fy":72,"./fy.js":72,"./ga":73,"./ga.js":73,"./gd":74,"./gd.js":74,"./gl":75,"./gl.js":75,"./gom-deva":76,"./gom-deva.js":76,"./gom-latn":77,"./gom-latn.js":77,"./gu":78,"./gu.js":78,"./he":79,"./he.js":79,"./hi":80,"./hi.js":80,"./hr":81,"./hr.js":81,"./hu":82,"./hu.js":82,"./hy-am":83,"./hy-am.js":83,"./id":84,"./id.js":84,"./is":85,"./is.js":85,"./it":86,"./it-ch":87,"./it-ch.js":87,"./it.js":86,"./ja":88,"./ja.js":88,"./jv":89,"./jv.js":89,"./ka":90,"./ka.js":90,"./kk":91,"./kk.js":91,"./km":92,"./km.js":92,"./kn":93,"./kn.js":93,"./ko":94,"./ko.js":94,"./ku":95,"./ku.js":95,"./ky":96,"./ky.js":96,"./lb":97,"./lb.js":97,"./lo":98,"./lo.js":98,"./lt":99,"./lt.js":99,"./lv":100,"./lv.js":100,"./me":101,"./me.js":101,"./mi":102,"./mi.js":102,"./mk":103,"./mk.js":103,"./ml":104,"./ml.js":104,"./mn":105,"./mn.js":105,"./mr":106,"./mr.js":106,"./ms":107,"./ms-my":108,"./ms-my.js":108,"./ms.js":107,"./mt":109,"./mt.js":109,"./my":110,"./my.js":110,"./nb":111,"./nb.js":111,"./ne":112,"./ne.js":112,"./nl":113,"./nl-be":114,"./nl-be.js":114,"./nl.js":113,"./nn":115,"./nn.js":115,"./oc-lnc":116,"./oc-lnc.js":116,"./pa-in":117,"./pa-in.js":117,"./pl":118,"./pl.js":118,"./pt":119,"./pt-br":120,"./pt-br.js":120,"./pt.js":119,"./ro":121,"./ro.js":121,"./ru":122,"./ru.js":122,"./sd":123,"./sd.js":123,"./se":124,"./se.js":124,"./si":125,"./si.js":125,"./sk":126,"./sk.js":126,"./sl":127,"./sl.js":127,"./sq":128,"./sq.js":128,"./sr":129,"./sr-cyrl":130,"./sr-cyrl.js":130,"./sr.js":129,"./ss":131,"./ss.js":131,"./sv":132,"./sv.js":132,"./sw":133,"./sw.js":133,"./ta":134,"./ta.js":134,"./te":135,"./te.js":135,"./tet":136,"./tet.js":136,"./tg":137,"./tg.js":137,"./th":138,"./th.js":138,"./tk":139,"./tk.js":139,"./tl-ph":140,"./tl-ph.js":140,"./tlh":141,"./tlh.js":141,"./tr":142,"./tr.js":142,"./tzl":143,"./tzl.js":143,"./tzm":144,"./tzm-latn":145,"./tzm-latn.js":145,"./tzm.js":144,"./ug-cn":146,"./ug-cn.js":146,"./uk":147,"./uk.js":147,"./ur":148,"./ur.js":148,"./uz":149,"./uz-latn":150,"./uz-latn.js":150,"./uz.js":149,"./vi":151,"./vi.js":151,"./x-pseudo":152,"./x-pseudo.js":152,"./yo":153,"./yo.js":153,"./zh-cn":154,"./zh-cn.js":154,"./zh-hk":155,"./zh-hk.js":155,"./zh-mo":156,"./zh-mo.js":156,"./zh-tw":157,"./zh-tw.js":157};function a(t){var s=r(t);return e(s)}function r(t){if(!e.o(n,t)){var s=new Error("Cannot find module '"+t+"'");throw s.code="MODULE_NOT_FOUND",s}return n[t]}a.keys=function(){return Object.keys(n)},a.resolve=r,t.exports=a,a.id=189},233:function(t,s,e){"use strict";e.r(s);var n=e(0),a=e.n(n);function r(t,s){var e=Object.keys(t);if(Object.getOwnPropertySymbols){var n=Object.getOwnPropertySymbols(t);s&&(n=n.filter((function(s){return Object.getOwnPropertyDescriptor(t,s).enumerable}))),e.push.apply(e,n)}return e}function i(t,s,e){return s in t?Object.defineProperty(t,s,{value:e,enumerable:!0,configurable:!0,writable:!0}):t[s]=e,t}var o={components:{Invoice:e(12).a},data:function(){return{selectedUser:{id:null,name:"Select User"},from_date:new Date,to_date:new Date,saleInfo:null,json_fields:{"Invoice No":"invoice_number",Date:"created_short_date","Total Item":"total_item","Total Qty":"total_qty",Subtotal:"subtotal",Discount:"discount_amount",Tax:"tax_amount","Grand Total":"grand_total","Sold By":"sold_by.name"}}},computed:{_from_date:function(){return a()(this.from_date).format("YYYY-MM-DD")},_to_date:function(){return a()(this.to_date).format("YYYY-MM-DD")}},created:function(){this.filterSales()},methods:{filterSales:function(){var t={};null!=this.selectedUser.id&&(t.created_by=this.selectedUser.id),this.from_date&&(t.from_date=a()(this.from_date).format("YYYY-MM-DD")),this.to_date&&(t.to_date=a()(this.to_date).format("YYYY-MM-DD")),this.$store.dispatch("sale/getSales",function(t){for(var s=1;s<arguments.length;s++){var e=null!=arguments[s]?arguments[s]:{};s%2?r(Object(e),!0).forEach((function(s){i(t,s,e[s])})):Object.getOwnPropertyDescriptors?Object.defineProperties(t,Object.getOwnPropertyDescriptors(e)):r(Object(e)).forEach((function(s){Object.defineProperty(t,s,Object.getOwnPropertyDescriptor(e,s))}))}return t}({},t))},resetForm:function(){this.selectedUser={id:null,name:"Select User"},this.from_date=new Date,this.to_date=new Date,this.filterSales()},showInvoice:function(t){this.saleInfo=t,this.$refs.invoice.isModalShow=!0},disabledAfterToday:function(t){var s=new Date;return s.setHours(0,0,0,0),t>s},disabledDate:function(t){var s=this.from_date;return s.setHours(0,0,0,0),t<s||this.disabledAfterToday(t)}}},l=e(2),c=Object(l.a)(o,(function(){var t=this,s=t.$createElement,e=t._self._c||s;return e("div",[e("div",{staticClass:"card shadow mb-4"},[e("div",{staticClass:"card-header py-2"},[e("div",{staticClass:"clearfix"},[t._m(0),t._v(" "),e("div",{staticClass:"float-right"},[t.$store.getters["sale/sales"].length?e("export-excel",{staticClass:"btn btn-sm btn-info",attrs:{title:[null!=t.$store.getters["setting/settings"]?t.$store.getters["setting/settings"].shop_name:"","Sale Report ("+t._from_date+" to "+t._to_date+")"],data:t.$store.getters["sale/sales"],fields:t.json_fields,worksheet:"Sales",name:"sales_"+t._from_date+"_to_"+t._to_date+".xls"}},[e("i",{staticClass:"fas fa-download fa-sm"}),t._v("\n                        Export Data\n                    ")]):t._e()],1)])]),t._v(" "),e("div",{staticClass:"card-body"},[e("form",{attrs:{method:"post"},on:{submit:function(s){return s.preventDefault(),t.filterSales(s)}}},[e("div",{staticClass:"row"},[e("div",{staticClass:"col-md-4"},[e("div",{staticClass:"row"},[e("div",{staticClass:"col-md-3 text-right"},[t._v("Sold By")]),t._v(" "),e("div",{staticClass:"col-md-9"},[e("v-select",{attrs:{options:t.$store.getters["user/users"],label:"name"},on:{"search:focus":function(s){return t.$store.dispatch("user/getUsers")}},model:{value:t.selectedUser,callback:function(s){t.selectedUser=s},expression:"selectedUser"}}),t._v(" "),t.$store.getters["user/loading"]?e("div",{staticClass:"slider slider-sm"},[e("div",{staticClass:"line"}),t._v(" "),e("div",{staticClass:"sub-line inc"}),t._v(" "),e("div",{staticClass:"sub-line dec"})]):t._e()],1)])]),t._v(" "),e("div",{staticClass:"col-md-3"},[e("div",{staticClass:"d-flex"},[e("div",{staticClass:"mr-2"},[t._v("From")]),t._v(" "),e("div",[e("date-picker",{attrs:{"disabled-date":t.disabledAfterToday,editable:!1},model:{value:t.from_date,callback:function(s){t.from_date="string"==typeof s?s.trim():s},expression:"from_date"}})],1)])]),t._v(" "),e("div",{staticClass:"col-md-3"},[e("div",{staticClass:"d-flex"},[e("div",{staticClass:"mr-2"},[t._v("To")]),t._v(" "),e("div",[e("date-picker",{attrs:{"disabled-date":t.disabledDate,editable:!1},model:{value:t.to_date,callback:function(s){t.to_date="string"==typeof s?s.trim():s},expression:"to_date"}})],1)])]),t._v(" "),e("div",{staticClass:"col-md-2"},[e("button",{staticClass:"btn btn-primary btn-sm",attrs:{type:"submit",disabled:t.$store.getters["sale/loading"]}},[t.$store.getters["sale/loading"]?e("i",{staticClass:"fa fa-spinner fa-spin"}):[t._v("Filter")]],2),t._v(" "),e("button",{staticClass:"btn btn-dark btn-sm",attrs:{type:"button",disabled:t.$store.getters["sale/loading"]},on:{click:function(s){return s.preventDefault(),t.resetForm(s)}}},[t._v("\n                            Reset\n                        ")])])])]),t._v(" "),t.$store.getters["sale/sales"].length?e("div",{staticClass:"table-responsive mt-3"},[e("table",{staticClass:"table table-bordered text-center"},[t._m(1),t._v(" "),e("tbody",[t._l(t.$store.getters["sale/sales"],(function(s,n){return e("tr",{key:n},[e("td",[t._v(t._s(s.invoice_number))]),t._v(" "),e("td",[t._v(t._s(s.created_short_date))]),t._v(" "),e("td",[t._v(t._s(s.total_item))]),t._v(" "),e("td",[t._v(t._s(s.total_qty))]),t._v(" "),e("td",{staticClass:"text-right"},[t._v("\n                                "+t._s(null!=t.$store.getters["setting/settings"]?t.$store.getters["setting/settings"].currency:"")+t._s(s.subtotal)+"\n                            ")]),t._v(" "),e("td",{staticClass:"text-right"},[t._v("\n                                "+t._s(null!=t.$store.getters["setting/settings"]?t.$store.getters["setting/settings"].currency:"")+t._s(s.discount_amount)+"\n                            ")]),t._v(" "),e("td",{staticClass:"text-right"},[t._v("\n                                "+t._s(null!=t.$store.getters["setting/settings"]?t.$store.getters["setting/settings"].currency:"")+t._s(s.tax_amount)+"\n                            ")]),t._v(" "),e("td",{staticClass:"text-right"},[t._v("\n                                "+t._s(null!=t.$store.getters["setting/settings"]?t.$store.getters["setting/settings"].currency:"")+t._s(s.grand_total)+"\n                            ")]),t._v(" "),e("td",[t._v("\n                                "+t._s(null!=s.sold_by?s.sold_by.name:"")+"\n                            ")]),t._v(" "),e("td",[e("button",{staticClass:"btn-action text-info",attrs:{type:"button",title:"INVOICE"},on:{click:function(e){return e.preventDefault(),t.showInvoice(s)}}},[e("i",{staticClass:"fa fa-file"})])])])})),t._v(" "),e("tr",[e("th",{staticClass:"text-right",attrs:{colspan:"4"}},[t._v("Total =")]),t._v(" "),e("th",{staticClass:"text-right"},[t._v("\n                                "+t._s(null!=t.$store.getters["setting/settings"]?t.$store.getters["setting/settings"].currency:"")+t._s(null!=t.$store.getters["sale/amounts"]?t.$store.getters["sale/amounts"].subtotal:0)+"\n                            ")]),t._v(" "),e("th",{staticClass:"text-right"},[t._v("\n                                "+t._s(null!=t.$store.getters["setting/settings"]?t.$store.getters["setting/settings"].currency:"")+t._s(null!=t.$store.getters["sale/amounts"]?t.$store.getters["sale/amounts"].total_discount:0)+"\n                            ")]),t._v(" "),e("th",{staticClass:"text-right"},[t._v("\n                                "+t._s(null!=t.$store.getters["setting/settings"]?t.$store.getters["setting/settings"].currency:"")+t._s(null!=t.$store.getters["sale/amounts"]?t.$store.getters["sale/amounts"].total_tax:0)+"\n                            ")]),t._v(" "),e("th",{staticClass:"text-right"},[t._v("\n                                "+t._s(null!=t.$store.getters["setting/settings"]?t.$store.getters["setting/settings"].currency:"")+t._s(null!=t.$store.getters["sale/amounts"]?t.$store.getters["sale/amounts"].total_grand_total:0)+"\n                            ")]),t._v(" "),e("th",{attrs:{colspan:"2"}})])],2)])]):e("div",{staticClass:"my-4 text-center font-italic"},[t._v("\n                Sales data not found\n            ")])])]),t._v(" "),e("invoice",{ref:"invoice",attrs:{data:t.saleInfo}})],1)}),[function(){var t=this.$createElement,s=this._self._c||t;return s("div",{staticClass:"float-left"},[s("h4",{staticClass:"m-0 font-weight-bold text-primary"},[this._v("\n                        Sale Report\n                    ")])])},function(){var t=this,s=t.$createElement,e=t._self._c||s;return e("thead",[e("th",[t._v("Invoice No")]),t._v(" "),e("th",[t._v("Date")]),t._v(" "),e("th",[t._v("Item(s)")]),t._v(" "),e("th",[t._v("Qty(s)")]),t._v(" "),e("th",[t._v("Subtotal")]),t._v(" "),e("th",[t._v("Discount")]),t._v(" "),e("th",[t._v("Tax")]),t._v(" "),e("th",[t._v("Grand Total")]),t._v(" "),e("th",[t._v("Sold By")]),t._v(" "),e("th",[t._v("Action")])])}],!1,null,"1443565a",null);s.default=c.exports}}]);
+(window["webpackJsonp"] = window["webpackJsonp"] || []).push([["sale-report"],{
+
+/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/views/sale/SaleReport.vue?vue&type=script&lang=js&":
+/*!*********************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/views/sale/SaleReport.vue?vue&type=script&lang=js& ***!
+  \*********************************************************************************************************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var moment__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! moment */ "./node_modules/moment/moment.js");
+/* harmony import */ var moment__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(moment__WEBPACK_IMPORTED_MODULE_0__);
+/* harmony import */ var _Invoice__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./Invoice */ "./resources/js/views/sale/Invoice.vue");
+function ownKeys(object, enumerableOnly) { var keys = Object.keys(object); if (Object.getOwnPropertySymbols) { var symbols = Object.getOwnPropertySymbols(object); if (enumerableOnly) symbols = symbols.filter(function (sym) { return Object.getOwnPropertyDescriptor(object, sym).enumerable; }); keys.push.apply(keys, symbols); } return keys; }
+
+function _objectSpread(target) { for (var i = 1; i < arguments.length; i++) { var source = arguments[i] != null ? arguments[i] : {}; if (i % 2) { ownKeys(Object(source), true).forEach(function (key) { _defineProperty(target, key, source[key]); }); } else if (Object.getOwnPropertyDescriptors) { Object.defineProperties(target, Object.getOwnPropertyDescriptors(source)); } else { ownKeys(Object(source)).forEach(function (key) { Object.defineProperty(target, key, Object.getOwnPropertyDescriptor(source, key)); }); } } return target; }
+
+function _defineProperty(obj, key, value) { if (key in obj) { Object.defineProperty(obj, key, { value: value, enumerable: true, configurable: true, writable: true }); } else { obj[key] = value; } return obj; }
+
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+
+
+/* harmony default export */ __webpack_exports__["default"] = ({
+  components: {
+    Invoice: _Invoice__WEBPACK_IMPORTED_MODULE_1__["default"]
+  },
+  data: function data() {
+    return {
+      selectedUser: {
+        id: null,
+        name: "Select User"
+      },
+      from_date: new Date(),
+      to_date: new Date(),
+      saleInfo: null,
+      json_fields: {
+        "Invoice No": "invoice_number",
+        Date: "created_short_date",
+        "Total Item": "total_item",
+        "Total Qty": "total_qty",
+        Subtotal: "subtotal",
+        Discount: "discount_amount",
+        Tax: "tax_amount",
+        "Grand Total": "grand_total",
+        "Sold By": "sold_by.name"
+      }
+    };
+  },
+  computed: {
+    _from_date: function _from_date() {
+      return moment__WEBPACK_IMPORTED_MODULE_0___default()(this.from_date).format("YYYY-MM-DD");
+    },
+    _to_date: function _to_date() {
+      return moment__WEBPACK_IMPORTED_MODULE_0___default()(this.to_date).format("YYYY-MM-DD");
+    }
+  },
+  created: function created() {
+    this.filterSales();
+  },
+  methods: {
+    filterSales: function filterSales() {
+      var filter = {};
+
+      if (this.selectedUser.id != null) {
+        filter.created_by = this.selectedUser.id;
+      }
+
+      if (this.from_date) {
+        filter.from_date = moment__WEBPACK_IMPORTED_MODULE_0___default()(this.from_date).format("YYYY-MM-DD");
+      }
+
+      if (this.to_date) {
+        filter.to_date = moment__WEBPACK_IMPORTED_MODULE_0___default()(this.to_date).format("YYYY-MM-DD");
+      }
+
+      this.$store.dispatch("sale/getSales", _objectSpread({}, filter));
+    },
+    resetForm: function resetForm() {
+      this.selectedUser = {
+        id: null,
+        name: "Select User"
+      };
+      this.from_date = new Date();
+      this.to_date = new Date();
+      this.filterSales();
+    },
+    showInvoice: function showInvoice(sale) {
+      this.saleInfo = sale;
+      this.$refs.invoice.isModalShow = true;
+    },
+    disabledAfterToday: function disabledAfterToday(date) {
+      var today = new Date();
+      today.setHours(0, 0, 0, 0);
+      return date > today;
+    },
+    disabledDate: function disabledDate(date) {
+      var fromDate = this.from_date;
+      fromDate.setHours(0, 0, 0, 0);
+      return date < fromDate || this.disabledAfterToday(date);
+    }
+  }
+});
+
+/***/ }),
+
+/***/ "./node_modules/moment/locale sync recursive ^\\.\\/.*$":
+/*!**************************************************!*\
+  !*** ./node_modules/moment/locale sync ^\.\/.*$ ***!
+  \**************************************************/
+/*! no static exports found */
+/***/ (function(module, exports, __webpack_require__) {
+
+var map = {
+	"./af": "./node_modules/moment/locale/af.js",
+	"./af.js": "./node_modules/moment/locale/af.js",
+	"./ar": "./node_modules/moment/locale/ar.js",
+	"./ar-dz": "./node_modules/moment/locale/ar-dz.js",
+	"./ar-dz.js": "./node_modules/moment/locale/ar-dz.js",
+	"./ar-kw": "./node_modules/moment/locale/ar-kw.js",
+	"./ar-kw.js": "./node_modules/moment/locale/ar-kw.js",
+	"./ar-ly": "./node_modules/moment/locale/ar-ly.js",
+	"./ar-ly.js": "./node_modules/moment/locale/ar-ly.js",
+	"./ar-ma": "./node_modules/moment/locale/ar-ma.js",
+	"./ar-ma.js": "./node_modules/moment/locale/ar-ma.js",
+	"./ar-sa": "./node_modules/moment/locale/ar-sa.js",
+	"./ar-sa.js": "./node_modules/moment/locale/ar-sa.js",
+	"./ar-tn": "./node_modules/moment/locale/ar-tn.js",
+	"./ar-tn.js": "./node_modules/moment/locale/ar-tn.js",
+	"./ar.js": "./node_modules/moment/locale/ar.js",
+	"./az": "./node_modules/moment/locale/az.js",
+	"./az.js": "./node_modules/moment/locale/az.js",
+	"./be": "./node_modules/moment/locale/be.js",
+	"./be.js": "./node_modules/moment/locale/be.js",
+	"./bg": "./node_modules/moment/locale/bg.js",
+	"./bg.js": "./node_modules/moment/locale/bg.js",
+	"./bm": "./node_modules/moment/locale/bm.js",
+	"./bm.js": "./node_modules/moment/locale/bm.js",
+	"./bn": "./node_modules/moment/locale/bn.js",
+	"./bn-bd": "./node_modules/moment/locale/bn-bd.js",
+	"./bn-bd.js": "./node_modules/moment/locale/bn-bd.js",
+	"./bn.js": "./node_modules/moment/locale/bn.js",
+	"./bo": "./node_modules/moment/locale/bo.js",
+	"./bo.js": "./node_modules/moment/locale/bo.js",
+	"./br": "./node_modules/moment/locale/br.js",
+	"./br.js": "./node_modules/moment/locale/br.js",
+	"./bs": "./node_modules/moment/locale/bs.js",
+	"./bs.js": "./node_modules/moment/locale/bs.js",
+	"./ca": "./node_modules/moment/locale/ca.js",
+	"./ca.js": "./node_modules/moment/locale/ca.js",
+	"./cs": "./node_modules/moment/locale/cs.js",
+	"./cs.js": "./node_modules/moment/locale/cs.js",
+	"./cv": "./node_modules/moment/locale/cv.js",
+	"./cv.js": "./node_modules/moment/locale/cv.js",
+	"./cy": "./node_modules/moment/locale/cy.js",
+	"./cy.js": "./node_modules/moment/locale/cy.js",
+	"./da": "./node_modules/moment/locale/da.js",
+	"./da.js": "./node_modules/moment/locale/da.js",
+	"./de": "./node_modules/moment/locale/de.js",
+	"./de-at": "./node_modules/moment/locale/de-at.js",
+	"./de-at.js": "./node_modules/moment/locale/de-at.js",
+	"./de-ch": "./node_modules/moment/locale/de-ch.js",
+	"./de-ch.js": "./node_modules/moment/locale/de-ch.js",
+	"./de.js": "./node_modules/moment/locale/de.js",
+	"./dv": "./node_modules/moment/locale/dv.js",
+	"./dv.js": "./node_modules/moment/locale/dv.js",
+	"./el": "./node_modules/moment/locale/el.js",
+	"./el.js": "./node_modules/moment/locale/el.js",
+	"./en-au": "./node_modules/moment/locale/en-au.js",
+	"./en-au.js": "./node_modules/moment/locale/en-au.js",
+	"./en-ca": "./node_modules/moment/locale/en-ca.js",
+	"./en-ca.js": "./node_modules/moment/locale/en-ca.js",
+	"./en-gb": "./node_modules/moment/locale/en-gb.js",
+	"./en-gb.js": "./node_modules/moment/locale/en-gb.js",
+	"./en-ie": "./node_modules/moment/locale/en-ie.js",
+	"./en-ie.js": "./node_modules/moment/locale/en-ie.js",
+	"./en-il": "./node_modules/moment/locale/en-il.js",
+	"./en-il.js": "./node_modules/moment/locale/en-il.js",
+	"./en-in": "./node_modules/moment/locale/en-in.js",
+	"./en-in.js": "./node_modules/moment/locale/en-in.js",
+	"./en-nz": "./node_modules/moment/locale/en-nz.js",
+	"./en-nz.js": "./node_modules/moment/locale/en-nz.js",
+	"./en-sg": "./node_modules/moment/locale/en-sg.js",
+	"./en-sg.js": "./node_modules/moment/locale/en-sg.js",
+	"./eo": "./node_modules/moment/locale/eo.js",
+	"./eo.js": "./node_modules/moment/locale/eo.js",
+	"./es": "./node_modules/moment/locale/es.js",
+	"./es-do": "./node_modules/moment/locale/es-do.js",
+	"./es-do.js": "./node_modules/moment/locale/es-do.js",
+	"./es-mx": "./node_modules/moment/locale/es-mx.js",
+	"./es-mx.js": "./node_modules/moment/locale/es-mx.js",
+	"./es-us": "./node_modules/moment/locale/es-us.js",
+	"./es-us.js": "./node_modules/moment/locale/es-us.js",
+	"./es.js": "./node_modules/moment/locale/es.js",
+	"./et": "./node_modules/moment/locale/et.js",
+	"./et.js": "./node_modules/moment/locale/et.js",
+	"./eu": "./node_modules/moment/locale/eu.js",
+	"./eu.js": "./node_modules/moment/locale/eu.js",
+	"./fa": "./node_modules/moment/locale/fa.js",
+	"./fa.js": "./node_modules/moment/locale/fa.js",
+	"./fi": "./node_modules/moment/locale/fi.js",
+	"./fi.js": "./node_modules/moment/locale/fi.js",
+	"./fil": "./node_modules/moment/locale/fil.js",
+	"./fil.js": "./node_modules/moment/locale/fil.js",
+	"./fo": "./node_modules/moment/locale/fo.js",
+	"./fo.js": "./node_modules/moment/locale/fo.js",
+	"./fr": "./node_modules/moment/locale/fr.js",
+	"./fr-ca": "./node_modules/moment/locale/fr-ca.js",
+	"./fr-ca.js": "./node_modules/moment/locale/fr-ca.js",
+	"./fr-ch": "./node_modules/moment/locale/fr-ch.js",
+	"./fr-ch.js": "./node_modules/moment/locale/fr-ch.js",
+	"./fr.js": "./node_modules/moment/locale/fr.js",
+	"./fy": "./node_modules/moment/locale/fy.js",
+	"./fy.js": "./node_modules/moment/locale/fy.js",
+	"./ga": "./node_modules/moment/locale/ga.js",
+	"./ga.js": "./node_modules/moment/locale/ga.js",
+	"./gd": "./node_modules/moment/locale/gd.js",
+	"./gd.js": "./node_modules/moment/locale/gd.js",
+	"./gl": "./node_modules/moment/locale/gl.js",
+	"./gl.js": "./node_modules/moment/locale/gl.js",
+	"./gom-deva": "./node_modules/moment/locale/gom-deva.js",
+	"./gom-deva.js": "./node_modules/moment/locale/gom-deva.js",
+	"./gom-latn": "./node_modules/moment/locale/gom-latn.js",
+	"./gom-latn.js": "./node_modules/moment/locale/gom-latn.js",
+	"./gu": "./node_modules/moment/locale/gu.js",
+	"./gu.js": "./node_modules/moment/locale/gu.js",
+	"./he": "./node_modules/moment/locale/he.js",
+	"./he.js": "./node_modules/moment/locale/he.js",
+	"./hi": "./node_modules/moment/locale/hi.js",
+	"./hi.js": "./node_modules/moment/locale/hi.js",
+	"./hr": "./node_modules/moment/locale/hr.js",
+	"./hr.js": "./node_modules/moment/locale/hr.js",
+	"./hu": "./node_modules/moment/locale/hu.js",
+	"./hu.js": "./node_modules/moment/locale/hu.js",
+	"./hy-am": "./node_modules/moment/locale/hy-am.js",
+	"./hy-am.js": "./node_modules/moment/locale/hy-am.js",
+	"./id": "./node_modules/moment/locale/id.js",
+	"./id.js": "./node_modules/moment/locale/id.js",
+	"./is": "./node_modules/moment/locale/is.js",
+	"./is.js": "./node_modules/moment/locale/is.js",
+	"./it": "./node_modules/moment/locale/it.js",
+	"./it-ch": "./node_modules/moment/locale/it-ch.js",
+	"./it-ch.js": "./node_modules/moment/locale/it-ch.js",
+	"./it.js": "./node_modules/moment/locale/it.js",
+	"./ja": "./node_modules/moment/locale/ja.js",
+	"./ja.js": "./node_modules/moment/locale/ja.js",
+	"./jv": "./node_modules/moment/locale/jv.js",
+	"./jv.js": "./node_modules/moment/locale/jv.js",
+	"./ka": "./node_modules/moment/locale/ka.js",
+	"./ka.js": "./node_modules/moment/locale/ka.js",
+	"./kk": "./node_modules/moment/locale/kk.js",
+	"./kk.js": "./node_modules/moment/locale/kk.js",
+	"./km": "./node_modules/moment/locale/km.js",
+	"./km.js": "./node_modules/moment/locale/km.js",
+	"./kn": "./node_modules/moment/locale/kn.js",
+	"./kn.js": "./node_modules/moment/locale/kn.js",
+	"./ko": "./node_modules/moment/locale/ko.js",
+	"./ko.js": "./node_modules/moment/locale/ko.js",
+	"./ku": "./node_modules/moment/locale/ku.js",
+	"./ku.js": "./node_modules/moment/locale/ku.js",
+	"./ky": "./node_modules/moment/locale/ky.js",
+	"./ky.js": "./node_modules/moment/locale/ky.js",
+	"./lb": "./node_modules/moment/locale/lb.js",
+	"./lb.js": "./node_modules/moment/locale/lb.js",
+	"./lo": "./node_modules/moment/locale/lo.js",
+	"./lo.js": "./node_modules/moment/locale/lo.js",
+	"./lt": "./node_modules/moment/locale/lt.js",
+	"./lt.js": "./node_modules/moment/locale/lt.js",
+	"./lv": "./node_modules/moment/locale/lv.js",
+	"./lv.js": "./node_modules/moment/locale/lv.js",
+	"./me": "./node_modules/moment/locale/me.js",
+	"./me.js": "./node_modules/moment/locale/me.js",
+	"./mi": "./node_modules/moment/locale/mi.js",
+	"./mi.js": "./node_modules/moment/locale/mi.js",
+	"./mk": "./node_modules/moment/locale/mk.js",
+	"./mk.js": "./node_modules/moment/locale/mk.js",
+	"./ml": "./node_modules/moment/locale/ml.js",
+	"./ml.js": "./node_modules/moment/locale/ml.js",
+	"./mn": "./node_modules/moment/locale/mn.js",
+	"./mn.js": "./node_modules/moment/locale/mn.js",
+	"./mr": "./node_modules/moment/locale/mr.js",
+	"./mr.js": "./node_modules/moment/locale/mr.js",
+	"./ms": "./node_modules/moment/locale/ms.js",
+	"./ms-my": "./node_modules/moment/locale/ms-my.js",
+	"./ms-my.js": "./node_modules/moment/locale/ms-my.js",
+	"./ms.js": "./node_modules/moment/locale/ms.js",
+	"./mt": "./node_modules/moment/locale/mt.js",
+	"./mt.js": "./node_modules/moment/locale/mt.js",
+	"./my": "./node_modules/moment/locale/my.js",
+	"./my.js": "./node_modules/moment/locale/my.js",
+	"./nb": "./node_modules/moment/locale/nb.js",
+	"./nb.js": "./node_modules/moment/locale/nb.js",
+	"./ne": "./node_modules/moment/locale/ne.js",
+	"./ne.js": "./node_modules/moment/locale/ne.js",
+	"./nl": "./node_modules/moment/locale/nl.js",
+	"./nl-be": "./node_modules/moment/locale/nl-be.js",
+	"./nl-be.js": "./node_modules/moment/locale/nl-be.js",
+	"./nl.js": "./node_modules/moment/locale/nl.js",
+	"./nn": "./node_modules/moment/locale/nn.js",
+	"./nn.js": "./node_modules/moment/locale/nn.js",
+	"./oc-lnc": "./node_modules/moment/locale/oc-lnc.js",
+	"./oc-lnc.js": "./node_modules/moment/locale/oc-lnc.js",
+	"./pa-in": "./node_modules/moment/locale/pa-in.js",
+	"./pa-in.js": "./node_modules/moment/locale/pa-in.js",
+	"./pl": "./node_modules/moment/locale/pl.js",
+	"./pl.js": "./node_modules/moment/locale/pl.js",
+	"./pt": "./node_modules/moment/locale/pt.js",
+	"./pt-br": "./node_modules/moment/locale/pt-br.js",
+	"./pt-br.js": "./node_modules/moment/locale/pt-br.js",
+	"./pt.js": "./node_modules/moment/locale/pt.js",
+	"./ro": "./node_modules/moment/locale/ro.js",
+	"./ro.js": "./node_modules/moment/locale/ro.js",
+	"./ru": "./node_modules/moment/locale/ru.js",
+	"./ru.js": "./node_modules/moment/locale/ru.js",
+	"./sd": "./node_modules/moment/locale/sd.js",
+	"./sd.js": "./node_modules/moment/locale/sd.js",
+	"./se": "./node_modules/moment/locale/se.js",
+	"./se.js": "./node_modules/moment/locale/se.js",
+	"./si": "./node_modules/moment/locale/si.js",
+	"./si.js": "./node_modules/moment/locale/si.js",
+	"./sk": "./node_modules/moment/locale/sk.js",
+	"./sk.js": "./node_modules/moment/locale/sk.js",
+	"./sl": "./node_modules/moment/locale/sl.js",
+	"./sl.js": "./node_modules/moment/locale/sl.js",
+	"./sq": "./node_modules/moment/locale/sq.js",
+	"./sq.js": "./node_modules/moment/locale/sq.js",
+	"./sr": "./node_modules/moment/locale/sr.js",
+	"./sr-cyrl": "./node_modules/moment/locale/sr-cyrl.js",
+	"./sr-cyrl.js": "./node_modules/moment/locale/sr-cyrl.js",
+	"./sr.js": "./node_modules/moment/locale/sr.js",
+	"./ss": "./node_modules/moment/locale/ss.js",
+	"./ss.js": "./node_modules/moment/locale/ss.js",
+	"./sv": "./node_modules/moment/locale/sv.js",
+	"./sv.js": "./node_modules/moment/locale/sv.js",
+	"./sw": "./node_modules/moment/locale/sw.js",
+	"./sw.js": "./node_modules/moment/locale/sw.js",
+	"./ta": "./node_modules/moment/locale/ta.js",
+	"./ta.js": "./node_modules/moment/locale/ta.js",
+	"./te": "./node_modules/moment/locale/te.js",
+	"./te.js": "./node_modules/moment/locale/te.js",
+	"./tet": "./node_modules/moment/locale/tet.js",
+	"./tet.js": "./node_modules/moment/locale/tet.js",
+	"./tg": "./node_modules/moment/locale/tg.js",
+	"./tg.js": "./node_modules/moment/locale/tg.js",
+	"./th": "./node_modules/moment/locale/th.js",
+	"./th.js": "./node_modules/moment/locale/th.js",
+	"./tk": "./node_modules/moment/locale/tk.js",
+	"./tk.js": "./node_modules/moment/locale/tk.js",
+	"./tl-ph": "./node_modules/moment/locale/tl-ph.js",
+	"./tl-ph.js": "./node_modules/moment/locale/tl-ph.js",
+	"./tlh": "./node_modules/moment/locale/tlh.js",
+	"./tlh.js": "./node_modules/moment/locale/tlh.js",
+	"./tr": "./node_modules/moment/locale/tr.js",
+	"./tr.js": "./node_modules/moment/locale/tr.js",
+	"./tzl": "./node_modules/moment/locale/tzl.js",
+	"./tzl.js": "./node_modules/moment/locale/tzl.js",
+	"./tzm": "./node_modules/moment/locale/tzm.js",
+	"./tzm-latn": "./node_modules/moment/locale/tzm-latn.js",
+	"./tzm-latn.js": "./node_modules/moment/locale/tzm-latn.js",
+	"./tzm.js": "./node_modules/moment/locale/tzm.js",
+	"./ug-cn": "./node_modules/moment/locale/ug-cn.js",
+	"./ug-cn.js": "./node_modules/moment/locale/ug-cn.js",
+	"./uk": "./node_modules/moment/locale/uk.js",
+	"./uk.js": "./node_modules/moment/locale/uk.js",
+	"./ur": "./node_modules/moment/locale/ur.js",
+	"./ur.js": "./node_modules/moment/locale/ur.js",
+	"./uz": "./node_modules/moment/locale/uz.js",
+	"./uz-latn": "./node_modules/moment/locale/uz-latn.js",
+	"./uz-latn.js": "./node_modules/moment/locale/uz-latn.js",
+	"./uz.js": "./node_modules/moment/locale/uz.js",
+	"./vi": "./node_modules/moment/locale/vi.js",
+	"./vi.js": "./node_modules/moment/locale/vi.js",
+	"./x-pseudo": "./node_modules/moment/locale/x-pseudo.js",
+	"./x-pseudo.js": "./node_modules/moment/locale/x-pseudo.js",
+	"./yo": "./node_modules/moment/locale/yo.js",
+	"./yo.js": "./node_modules/moment/locale/yo.js",
+	"./zh-cn": "./node_modules/moment/locale/zh-cn.js",
+	"./zh-cn.js": "./node_modules/moment/locale/zh-cn.js",
+	"./zh-hk": "./node_modules/moment/locale/zh-hk.js",
+	"./zh-hk.js": "./node_modules/moment/locale/zh-hk.js",
+	"./zh-mo": "./node_modules/moment/locale/zh-mo.js",
+	"./zh-mo.js": "./node_modules/moment/locale/zh-mo.js",
+	"./zh-tw": "./node_modules/moment/locale/zh-tw.js",
+	"./zh-tw.js": "./node_modules/moment/locale/zh-tw.js"
+};
+
+
+function webpackContext(req) {
+	var id = webpackContextResolve(req);
+	return __webpack_require__(id);
+}
+function webpackContextResolve(req) {
+	if(!__webpack_require__.o(map, req)) {
+		var e = new Error("Cannot find module '" + req + "'");
+		e.code = 'MODULE_NOT_FOUND';
+		throw e;
+	}
+	return map[req];
+}
+webpackContext.keys = function webpackContextKeys() {
+	return Object.keys(map);
+};
+webpackContext.resolve = webpackContextResolve;
+module.exports = webpackContext;
+webpackContext.id = "./node_modules/moment/locale sync recursive ^\\.\\/.*$";
+
+/***/ }),
+
+/***/ "./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/views/sale/SaleReport.vue?vue&type=template&id=26dd0514&scoped=true&":
+/*!*************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/views/sale/SaleReport.vue?vue&type=template&id=26dd0514&scoped=true& ***!
+  \*************************************************************************************************************************************************************************************************************************/
+/*! exports provided: render, staticRenderFns */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "render", function() { return render; });
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return staticRenderFns; });
+var render = function() {
+  var _vm = this
+  var _h = _vm.$createElement
+  var _c = _vm._self._c || _h
+  return _c(
+    "div",
+    [
+      _c("div", { staticClass: "card shadow mb-4" }, [
+        _c("div", { staticClass: "card-header py-2" }, [
+          _c("div", { staticClass: "clearfix" }, [
+            _vm._m(0),
+            _vm._v(" "),
+            _c(
+              "div",
+              { staticClass: "float-right" },
+              [
+                _vm.$store.getters["sale/sales"].length
+                  ? _c(
+                      "export-excel",
+                      {
+                        staticClass: "btn btn-sm btn-info",
+                        attrs: {
+                          title: [
+                            _vm.$store.getters["setting/settings"] != null
+                              ? _vm.$store.getters["setting/settings"].shop_name
+                              : "",
+                            "Sale Report (" +
+                              _vm._from_date +
+                              " to " +
+                              _vm._to_date +
+                              ")"
+                          ],
+                          data: _vm.$store.getters["sale/sales"],
+                          fields: _vm.json_fields,
+                          worksheet: "Sales",
+                          name:
+                            "sales_" +
+                            _vm._from_date +
+                            "_to_" +
+                            _vm._to_date +
+                            ".xls"
+                        }
+                      },
+                      [
+                        _c("i", { staticClass: "fas fa-download fa-sm" }),
+                        _vm._v(
+                          "\n                        Export Data\n                    "
+                        )
+                      ]
+                    )
+                  : _vm._e()
+              ],
+              1
+            )
+          ])
+        ]),
+        _vm._v(" "),
+        _c("div", { staticClass: "card-body" }, [
+          _c(
+            "form",
+            {
+              attrs: { method: "post" },
+              on: {
+                submit: function($event) {
+                  $event.preventDefault()
+                  return _vm.filterSales($event)
+                }
+              }
+            },
+            [
+              _c("div", { staticClass: "row" }, [
+                _c("div", { staticClass: "col-md-4" }, [
+                  _c("div", { staticClass: "row" }, [
+                    _c("div", { staticClass: "col-md-3 text-right" }, [
+                      _vm._v("Sold By")
+                    ]),
+                    _vm._v(" "),
+                    _c(
+                      "div",
+                      { staticClass: "col-md-9" },
+                      [
+                        _c("v-select", {
+                          attrs: {
+                            options: _vm.$store.getters["user/users"],
+                            label: "name"
+                          },
+                          on: {
+                            "search:focus": function($event) {
+                              return _vm.$store.dispatch("user/getUsers")
+                            }
+                          },
+                          model: {
+                            value: _vm.selectedUser,
+                            callback: function($$v) {
+                              _vm.selectedUser = $$v
+                            },
+                            expression: "selectedUser"
+                          }
+                        }),
+                        _vm._v(" "),
+                        _vm.$store.getters["user/loading"]
+                          ? _c("div", { staticClass: "slider slider-sm" }, [
+                              _c("div", { staticClass: "line" }),
+                              _vm._v(" "),
+                              _c("div", { staticClass: "sub-line inc" }),
+                              _vm._v(" "),
+                              _c("div", { staticClass: "sub-line dec" })
+                            ])
+                          : _vm._e()
+                      ],
+                      1
+                    )
+                  ])
+                ]),
+                _vm._v(" "),
+                _c("div", { staticClass: "col-md-3" }, [
+                  _c("div", { staticClass: "d-flex" }, [
+                    _c("div", { staticClass: "mr-2" }, [_vm._v("From")]),
+                    _vm._v(" "),
+                    _c(
+                      "div",
+                      [
+                        _c("date-picker", {
+                          attrs: {
+                            "disabled-date": _vm.disabledAfterToday,
+                            editable: false
+                          },
+                          model: {
+                            value: _vm.from_date,
+                            callback: function($$v) {
+                              _vm.from_date =
+                                typeof $$v === "string" ? $$v.trim() : $$v
+                            },
+                            expression: "from_date"
+                          }
+                        })
+                      ],
+                      1
+                    )
+                  ])
+                ]),
+                _vm._v(" "),
+                _c("div", { staticClass: "col-md-3" }, [
+                  _c("div", { staticClass: "d-flex" }, [
+                    _c("div", { staticClass: "mr-2" }, [_vm._v("To")]),
+                    _vm._v(" "),
+                    _c(
+                      "div",
+                      [
+                        _c("date-picker", {
+                          attrs: {
+                            "disabled-date": _vm.disabledDate,
+                            editable: false
+                          },
+                          model: {
+                            value: _vm.to_date,
+                            callback: function($$v) {
+                              _vm.to_date =
+                                typeof $$v === "string" ? $$v.trim() : $$v
+                            },
+                            expression: "to_date"
+                          }
+                        })
+                      ],
+                      1
+                    )
+                  ])
+                ]),
+                _vm._v(" "),
+                _c("div", { staticClass: "col-md-2" }, [
+                  _c(
+                    "button",
+                    {
+                      staticClass: "btn btn-primary btn-sm",
+                      attrs: {
+                        type: "submit",
+                        disabled: _vm.$store.getters["sale/loading"]
+                      }
+                    },
+                    [
+                      _vm.$store.getters["sale/loading"]
+                        ? _c("i", { staticClass: "fa fa-spinner fa-spin" })
+                        : [_vm._v("Filter")]
+                    ],
+                    2
+                  ),
+                  _vm._v(" "),
+                  _c(
+                    "button",
+                    {
+                      staticClass: "btn btn-dark btn-sm",
+                      attrs: {
+                        type: "button",
+                        disabled: _vm.$store.getters["sale/loading"]
+                      },
+                      on: {
+                        click: function($event) {
+                          $event.preventDefault()
+                          return _vm.resetForm($event)
+                        }
+                      }
+                    },
+                    [
+                      _vm._v(
+                        "\n                            Reset\n                        "
+                      )
+                    ]
+                  )
+                ])
+              ])
+            ]
+          ),
+          _vm._v(" "),
+          _vm.$store.getters["sale/sales"].length
+            ? _c("div", { staticClass: "table-responsive mt-3" }, [
+                _c(
+                  "table",
+                  { staticClass: "table table-bordered text-center" },
+                  [
+                    _vm._m(1),
+                    _vm._v(" "),
+                    _c(
+                      "tbody",
+                      [
+                        _vm._l(_vm.$store.getters["sale/sales"], function(
+                          item,
+                          i
+                        ) {
+                          return _c("tr", { key: i }, [
+                            _c("td", [_vm._v(_vm._s(item.invoice_number))]),
+                            _vm._v(" "),
+                            _c("td", [_vm._v(_vm._s(item.created_short_date))]),
+                            _vm._v(" "),
+                            _c("td", [_vm._v(_vm._s(item.total_item))]),
+                            _vm._v(" "),
+                            _c("td", [_vm._v(_vm._s(item.total_qty))]),
+                            _vm._v(" "),
+                            _c("td", { staticClass: "text-right" }, [
+                              _vm._v(
+                                "\n                                " +
+                                  _vm._s(
+                                    _vm.$store.getters["setting/settings"] !=
+                                      null
+                                      ? _vm.$store.getters["setting/settings"]
+                                          .currency
+                                      : ""
+                                  ) +
+                                  _vm._s(item.subtotal) +
+                                  "\n                            "
+                              )
+                            ]),
+                            _vm._v(" "),
+                            _c("td", { staticClass: "text-right" }, [
+                              _vm._v(
+                                "\n                                " +
+                                  _vm._s(
+                                    _vm.$store.getters["setting/settings"] !=
+                                      null
+                                      ? _vm.$store.getters["setting/settings"]
+                                          .currency
+                                      : ""
+                                  ) +
+                                  _vm._s(item.discount_amount) +
+                                  "\n                            "
+                              )
+                            ]),
+                            _vm._v(" "),
+                            _c("td", { staticClass: "text-right" }, [
+                              _vm._v(
+                                "\n                                " +
+                                  _vm._s(
+                                    _vm.$store.getters["setting/settings"] !=
+                                      null
+                                      ? _vm.$store.getters["setting/settings"]
+                                          .currency
+                                      : ""
+                                  ) +
+                                  _vm._s(item.tax_amount) +
+                                  "\n                            "
+                              )
+                            ]),
+                            _vm._v(" "),
+                            _c("td", { staticClass: "text-right" }, [
+                              _vm._v(
+                                "\n                                " +
+                                  _vm._s(
+                                    _vm.$store.getters["setting/settings"] !=
+                                      null
+                                      ? _vm.$store.getters["setting/settings"]
+                                          .currency
+                                      : ""
+                                  ) +
+                                  _vm._s(item.grand_total) +
+                                  "\n                            "
+                              )
+                            ]),
+                            _vm._v(" "),
+                            _c("td", [
+                              _vm._v(
+                                "\n                                " +
+                                  _vm._s(
+                                    item.sold_by != null
+                                      ? item.sold_by.name
+                                      : ""
+                                  ) +
+                                  "\n                            "
+                              )
+                            ]),
+                            _vm._v(" "),
+                            _c("td", [
+                              _c(
+                                "button",
+                                {
+                                  staticClass: "btn-action text-info",
+                                  attrs: { type: "button", title: "INVOICE" },
+                                  on: {
+                                    click: function($event) {
+                                      $event.preventDefault()
+                                      return _vm.showInvoice(item)
+                                    }
+                                  }
+                                },
+                                [_c("i", { staticClass: "fa fa-file" })]
+                              )
+                            ])
+                          ])
+                        }),
+                        _vm._v(" "),
+                        _c("tr", [
+                          _c(
+                            "th",
+                            {
+                              staticClass: "text-right",
+                              attrs: { colspan: "4" }
+                            },
+                            [_vm._v("Total =")]
+                          ),
+                          _vm._v(" "),
+                          _c("th", { staticClass: "text-right" }, [
+                            _vm._v(
+                              "\n                                " +
+                                _vm._s(
+                                  _vm.$store.getters["setting/settings"] != null
+                                    ? _vm.$store.getters["setting/settings"]
+                                        .currency
+                                    : ""
+                                ) +
+                                _vm._s(
+                                  _vm.$store.getters["sale/amounts"] != null
+                                    ? _vm.$store.getters["sale/amounts"]
+                                        .subtotal
+                                    : 0
+                                ) +
+                                "\n                            "
+                            )
+                          ]),
+                          _vm._v(" "),
+                          _c("th", { staticClass: "text-right" }, [
+                            _vm._v(
+                              "\n                                " +
+                                _vm._s(
+                                  _vm.$store.getters["setting/settings"] != null
+                                    ? _vm.$store.getters["setting/settings"]
+                                        .currency
+                                    : ""
+                                ) +
+                                _vm._s(
+                                  _vm.$store.getters["sale/amounts"] != null
+                                    ? _vm.$store.getters["sale/amounts"]
+                                        .total_discount
+                                    : 0
+                                ) +
+                                "\n                            "
+                            )
+                          ]),
+                          _vm._v(" "),
+                          _c("th", { staticClass: "text-right" }, [
+                            _vm._v(
+                              "\n                                " +
+                                _vm._s(
+                                  _vm.$store.getters["setting/settings"] != null
+                                    ? _vm.$store.getters["setting/settings"]
+                                        .currency
+                                    : ""
+                                ) +
+                                _vm._s(
+                                  _vm.$store.getters["sale/amounts"] != null
+                                    ? _vm.$store.getters["sale/amounts"]
+                                        .total_tax
+                                    : 0
+                                ) +
+                                "\n                            "
+                            )
+                          ]),
+                          _vm._v(" "),
+                          _c("th", { staticClass: "text-right" }, [
+                            _vm._v(
+                              "\n                                " +
+                                _vm._s(
+                                  _vm.$store.getters["setting/settings"] != null
+                                    ? _vm.$store.getters["setting/settings"]
+                                        .currency
+                                    : ""
+                                ) +
+                                _vm._s(
+                                  _vm.$store.getters["sale/amounts"] != null
+                                    ? _vm.$store.getters["sale/amounts"]
+                                        .total_grand_total
+                                    : 0
+                                ) +
+                                "\n                            "
+                            )
+                          ]),
+                          _vm._v(" "),
+                          _c("th", { attrs: { colspan: "2" } })
+                        ])
+                      ],
+                      2
+                    )
+                  ]
+                )
+              ])
+            : _c("div", { staticClass: "my-4 text-center font-italic" }, [
+                _vm._v("\n                Sales data not found\n            ")
+              ])
+        ])
+      ]),
+      _vm._v(" "),
+      _c("invoice", { ref: "invoice", attrs: { data: _vm.saleInfo } })
+    ],
+    1
+  )
+}
+var staticRenderFns = [
+  function() {
+    var _vm = this
+    var _h = _vm.$createElement
+    var _c = _vm._self._c || _h
+    return _c("div", { staticClass: "float-left" }, [
+      _c("h4", { staticClass: "m-0 font-weight-bold text-primary" }, [
+        _vm._v("\n                        Sale Report\n                    ")
+      ])
+    ])
+  },
+  function() {
+    var _vm = this
+    var _h = _vm.$createElement
+    var _c = _vm._self._c || _h
+    return _c("thead", [
+      _c("th", [_vm._v("Invoice No")]),
+      _vm._v(" "),
+      _c("th", [_vm._v("Date")]),
+      _vm._v(" "),
+      _c("th", [_vm._v("Item(s)")]),
+      _vm._v(" "),
+      _c("th", [_vm._v("Qty(s)")]),
+      _vm._v(" "),
+      _c("th", [_vm._v("Subtotal")]),
+      _vm._v(" "),
+      _c("th", [_vm._v("Discount")]),
+      _vm._v(" "),
+      _c("th", [_vm._v("Tax")]),
+      _vm._v(" "),
+      _c("th", [_vm._v("Grand Total")]),
+      _vm._v(" "),
+      _c("th", [_vm._v("Sold By")]),
+      _vm._v(" "),
+      _c("th", [_vm._v("Action")])
+    ])
+  }
+]
+render._withStripped = true
+
+
+
+/***/ }),
+
+/***/ "./resources/js/views/sale/SaleReport.vue":
+/*!************************************************!*\
+  !*** ./resources/js/views/sale/SaleReport.vue ***!
+  \************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _SaleReport_vue_vue_type_template_id_26dd0514_scoped_true___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./SaleReport.vue?vue&type=template&id=26dd0514&scoped=true& */ "./resources/js/views/sale/SaleReport.vue?vue&type=template&id=26dd0514&scoped=true&");
+/* harmony import */ var _SaleReport_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./SaleReport.vue?vue&type=script&lang=js& */ "./resources/js/views/sale/SaleReport.vue?vue&type=script&lang=js&");
+/* empty/unused harmony star reexport *//* harmony import */ var _node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../../../node_modules/vue-loader/lib/runtime/componentNormalizer.js */ "./node_modules/vue-loader/lib/runtime/componentNormalizer.js");
+
+
+
+
+
+/* normalize component */
+
+var component = Object(_node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_2__["default"])(
+  _SaleReport_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__["default"],
+  _SaleReport_vue_vue_type_template_id_26dd0514_scoped_true___WEBPACK_IMPORTED_MODULE_0__["render"],
+  _SaleReport_vue_vue_type_template_id_26dd0514_scoped_true___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"],
+  false,
+  null,
+  "26dd0514",
+  null
+  
+)
+
+/* hot reload */
+if (false) { var api; }
+component.options.__file = "resources/js/views/sale/SaleReport.vue"
+/* harmony default export */ __webpack_exports__["default"] = (component.exports);
+
+/***/ }),
+
+/***/ "./resources/js/views/sale/SaleReport.vue?vue&type=script&lang=js&":
+/*!*************************************************************************!*\
+  !*** ./resources/js/views/sale/SaleReport.vue?vue&type=script&lang=js& ***!
+  \*************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_SaleReport_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../node_modules/babel-loader/lib??ref--4-0!../../../../node_modules/vue-loader/lib??vue-loader-options!./SaleReport.vue?vue&type=script&lang=js& */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/views/sale/SaleReport.vue?vue&type=script&lang=js&");
+/* empty/unused harmony star reexport */ /* harmony default export */ __webpack_exports__["default"] = (_node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_SaleReport_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__["default"]); 
+
+/***/ }),
+
+/***/ "./resources/js/views/sale/SaleReport.vue?vue&type=template&id=26dd0514&scoped=true&":
+/*!*******************************************************************************************!*\
+  !*** ./resources/js/views/sale/SaleReport.vue?vue&type=template&id=26dd0514&scoped=true& ***!
+  \*******************************************************************************************/
+/*! exports provided: render, staticRenderFns */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_SaleReport_vue_vue_type_template_id_26dd0514_scoped_true___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!../../../../node_modules/vue-loader/lib??vue-loader-options!./SaleReport.vue?vue&type=template&id=26dd0514&scoped=true& */ "./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/views/sale/SaleReport.vue?vue&type=template&id=26dd0514&scoped=true&");
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "render", function() { return _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_SaleReport_vue_vue_type_template_id_26dd0514_scoped_true___WEBPACK_IMPORTED_MODULE_0__["render"]; });
+
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_SaleReport_vue_vue_type_template_id_26dd0514_scoped_true___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"]; });
+
+
+
+/***/ })
+
+}]);

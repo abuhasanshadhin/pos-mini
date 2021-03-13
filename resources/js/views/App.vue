@@ -22,9 +22,7 @@ export default {
         };
     },
     created() {
-        setInterval(() => {
-            // this.isOnLine = navigator.onLine;
-        }, 1);
+        setInterval(() => (this.isOnLine = navigator.onLine), 1);
     },
     methods: {},
 };

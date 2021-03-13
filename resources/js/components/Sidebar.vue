@@ -38,7 +38,7 @@
                         v-on-clickaway="() => (menuItem.childrenShow = false)"
                         class="collapse show"
                     >
-                        <div class="bg-white py-2 collapse-inner rounded">
+                        <div class="collapse-inner">
                             <template v-if="canAccess(menuItem.public)">
                                 <router-link
                                     v-for="(child, cInd) in menuItem.children"
@@ -46,7 +46,7 @@
                                     :to="child.link"
                                     class="collapse-item"
                                 >
-                                    {{ child.text }}
+                                    <i :class="child.icon"></i> {{ child.text }}
                                 </router-link>
                             </template>
                         </div>
@@ -95,59 +95,51 @@ export default {
                     text: "Dashboard",
                     link: "/pos",
                     icon: "fas fa-home",
-                    public: true,
                 },
                 {
                     text: "Sale",
                     link: "/sale",
                     icon: "fa fa-sitemap",
-                    public: true,
-                },
-                {
-                    text: "Sale Report",
-                    link: "/sale-report",
-                    icon: "fa fa-list",
-                    public: false,
-                },
-                {
-                    text: "Category",
-                    link: "/category",
-                    icon: "fa fa-list",
-                    public: false,
                 },
                 {
                     text: "Product",
-                    link: "/product",
                     icon: "fa fa-list",
-                    public: true,
+                    childrenShow: false,
+                    children: [
+                        {
+                            text: "All Product",
+                            link: "/product",
+                            icon: "fa fa-list-ol",
+                        },
+                        {
+                            text: "Category",
+                            link: "/category",
+                            icon: "fa fa-list",
+                        },
+                    ],
                 },
                 {
                     text: "Settings",
                     link: "/shop-settings",
                     icon: "fa fa-cog",
-                    public: false,
                 },
                 {
                     text: "User",
                     link: "/user",
                     icon: "fa fa-users",
-                    public: false,
                 },
-                // {
-                //     text: "Appointment",
-                //     icon: "fa fa-edit",
-                //     childrenShow: false,
-                //     children: [
-                //         {
-                //             text: "Appointment List",
-                //             link: "/appointment",
-                //         },
-                //         {
-                //             text: "Appointment Report",
-                //             link: "/appointment/report",
-                //         },
-                //     ],
-                // },
+                {
+                    text: "Reports",
+                    icon: "fa fa-file",
+                    childrenShow: false,
+                    children: [
+                        {
+                            text: "Sale Report",
+                            link: "/sale-report",
+                            icon: "fa fa-list",
+                        },
+                    ],
+                },
             ],
         };
     },

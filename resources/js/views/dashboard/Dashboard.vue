@@ -238,6 +238,15 @@ export default {
                 : [];
         },
     },
+    mounted() {
+        axios
+            .get("check_auth")
+            .then(() => null)
+            .catch((e) => {
+                snackbar.error(e.response.data.message);
+                localStorage.removeItem("_token");
+            });
+    },
     async created() {
         for (let i = 0; i < 7; i++) {
             this.earningOverview.push(["-", 0]);

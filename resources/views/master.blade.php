@@ -1,25 +1,33 @@
 <!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
-    <head>
-        <meta charset="utf-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1">
 
-        <title>Laravel</title>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
 
-        {{-- <link rel="shortcut icon" href="{{ secure_asset('favicon.ico') }}" type="image/x-icon"> --}}
-        <link rel="shortcut icon" href="{{ asset('favicon.ico') }}" type="image/x-icon">
+    <title>Laravel</title>
 
-        {{-- <link rel="stylesheet" href="{{ secure_asset('public/fontAwesome/css/all.min.css') }}"> --}}
-        <link rel="stylesheet" href="{{ asset('public/fontAwesome/css/all.min.css') }}">
-        {{-- <link rel="stylesheet" href="{{ secure_asset('public/css/app.css') }}"> --}}
-        <link rel="stylesheet" href="{{ asset('public/css/app.css') }}">
+    {{-- <link rel="shortcut icon" href="{{ secure_asset('favicon.ico') }}" type="image/x-icon"> --}}
+    <link rel="shortcut icon" href="{{ asset('favicon.ico') }}" type="image/x-icon">
 
-    </head>
-    <body>
+    {{-- <link rel="stylesheet" href="{{ secure_asset('fontAwesome/css/all.min.css') }}"> --}}
+    <link rel="stylesheet" href="{{ asset('fontAwesome/css/all.min.css') }}">
+    {{-- <link rel="stylesheet" href="{{ secure_asset('css/app.css') }}"> --}}
+    <link rel="stylesheet" href="{{ asset('css/app.css') }}">
 
-        <div id="app"></div>
+</head>
 
-        {{-- <script src="{{ secure_asset('public/js/app.js') }}"></script> --}}
-        <script src="{{ asset('public/js/app.js') }}"></script>
-    </body>
+<body>
+
+    <div id="app"></div>
+
+    <script>
+        window.laravel = {
+            base_url: "{{ url('/') }}"
+        }
+    </script>
+    {{-- <script src="{{ secure_asset('js/app.js') }}"></script> --}}
+    <script src="{{ asset('js/app.js') }}"></script>
+</body>
+
 </html>

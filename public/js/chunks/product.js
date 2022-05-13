@@ -714,7 +714,7 @@ exports = module.exports = __webpack_require__(/*! ../../../../node_modules/css-
 
 
 // module
-exports.push([module.i, ".product-image-preview[data-v-66de7900] {\n  height: 150px;\n  object-fit: contain;\n  border: 2px solid #d2cfcf;\n  margin-top: 100px;\n}\n", ""]);
+exports.push([module.i, ".product-image-preview[data-v-66de7900] {\n  height: 150px;\n  object-fit: contain;\n  border: 2px solid #d2cfcf;\n  margin-top: 100px;\n}", ""]);
 
 // exports
 
@@ -733,7 +733,7 @@ exports = module.exports = __webpack_require__(/*! ../../../../node_modules/css-
 
 
 // module
-exports.push([module.i, ".product-image-preview[data-v-3756f5d2] {\n  height: 150px;\n  object-fit: contain;\n  border: 2px solid #d2cfcf;\n  margin-top: 20px;\n}\n.custom-modal-content[data-v-3756f5d2] {\n  min-height: 210px;\n}\n", ""]);
+exports.push([module.i, ".product-image-preview[data-v-3756f5d2] {\n  height: 150px;\n  object-fit: contain;\n  border: 2px solid #d2cfcf;\n  margin-top: 20px;\n}\n.custom-modal-content[data-v-3756f5d2] {\n  min-height: 210px;\n}", ""]);
 
 // exports
 

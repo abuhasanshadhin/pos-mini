@@ -220,7 +220,7 @@ exports = module.exports = __webpack_require__(/*! ../../../../node_modules/css-
 
 
 // module
-exports.push([module.i, ".bg-login[data-v-46ec553e] {\n  min-height: 100vh;\n  user-select: none;\n}\n", ""]);
+exports.push([module.i, ".bg-login[data-v-46ec553e] {\n  min-height: 100vh;\n  user-select: none;\n}", ""]);
 
 // exports
 

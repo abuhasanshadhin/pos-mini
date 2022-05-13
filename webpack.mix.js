@@ -17,7 +17,7 @@ mix.js('resources/js/app.js', 'public/js')
 mix.webpackConfig({
     output: {
         chunkFilename: 'js/chunks/[name].js',
-        publicPath: 'public/'
+        publicPath: (process.env.MIX_BASE_PATH) ? '/' + process.env.MIX_BASE_PATH + '/public/' : '/'
     }
 });
 

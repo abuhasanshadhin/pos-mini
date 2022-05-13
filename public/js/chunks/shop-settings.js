@@ -271,7 +271,7 @@ exports = module.exports = __webpack_require__(/*! ../../../../node_modules/css-
 
 
 // module
-exports.push([module.i, ".btn[data-v-12269037] {\n  padding: 4px 15px;\n  border-radius: unset;\n  font-size: 15px;\n  letter-spacing: 1px;\n}\n", ""]);
+exports.push([module.i, ".btn[data-v-12269037] {\n  padding: 4px 15px;\n  border-radius: unset;\n  font-size: 15px;\n  letter-spacing: 1px;\n}", ""]);
 
 // exports
 

@@ -182,7 +182,7 @@
 /******/ 	__webpack_require__.o = function(object, property) { return Object.prototype.hasOwnProperty.call(object, property); };
 /******/
 /******/ 	// __webpack_public_path__
-/******/ 	__webpack_require__.p = "public/";
+/******/ 	__webpack_require__.p = "/";
 /******/
 /******/ 	// on error function for async loading
 /******/ 	__webpack_require__.oe = function(err) { console.error(err); throw err; };
@@ -2258,7 +2258,7 @@ exports = module.exports = __webpack_require__(/*! ../../../node_modules/css-loa
 
 
 // module
-exports.push([module.i, ".access-denied[data-v-91ac6b5c] {\n  position: fixed;\n  top: 0;\n  height: 100%;\n  width: 100%;\n  background: rgba(0, 0, 0, 0.9);\n  z-index: 99999;\n}\n.access-denied .message-body[data-v-91ac6b5c] {\n  position: relative;\n  top: 50%;\n  left: 50%;\n  transform: translate(-50%, -50%);\n  max-width: 400px;\n  color: #ffffff;\n}\n.access-denied .message-body h1[data-v-91ac6b5c] {\n  font-size: 40px;\n  color: #ff1414;\n  text-align: center;\n}\n", ""]);
+exports.push([module.i, ".access-denied[data-v-91ac6b5c] {\n  position: fixed;\n  top: 0;\n  height: 100%;\n  width: 100%;\n  background: rgba(0, 0, 0, 0.9);\n  z-index: 99999;\n}\n.access-denied .message-body[data-v-91ac6b5c] {\n  position: relative;\n  top: 50%;\n  left: 50%;\n  transform: translate(-50%, -50%);\n  max-width: 400px;\n  color: #ffffff;\n}\n.access-denied .message-body h1[data-v-91ac6b5c] {\n  font-size: 40px;\n  color: rgb(255, 20, 20);\n  text-align: center;\n}", ""]);
 
 // exports
 
@@ -28117,8 +28117,8 @@ __webpack_require__.r(__webpack_exports__);
 /*! no static exports found */
 /***/ (function(module, exports, __webpack_require__) {
 
-__webpack_require__(/*! D:\xampp\htdocs\pos-mini\resources\js\app.js */"./resources/js/app.js");
-module.exports = __webpack_require__(/*! D:\xampp\htdocs\pos-mini\resources\css\app.css */"./resources/css/app.css");
+__webpack_require__(/*! /var/www/html/pos-mini/resources/js/app.js */"./resources/js/app.js");
+module.exports = __webpack_require__(/*! /var/www/html/pos-mini/resources/css/app.css */"./resources/css/app.css");
 
 
 /***/ })

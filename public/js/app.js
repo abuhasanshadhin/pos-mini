@@ -2058,7 +2058,10 @@ __webpack_require__.r(__webpack_exports__);
     };
   },
   created: function created() {
-    setInterval(function () {// this.isOnLine = navigator.onLine;
+    var _this = this;
+
+    setInterval(function () {
+      return _this.isOnLine = navigator.onLine;
     }, 1);
   },
   methods: {}
@@ -27198,14 +27201,7 @@ function _guard() {
       while (1) {
         switch (_context.prev = _context.next) {
           case 0:
-            token = localStorage.getItem('_token'); // if (token) {
-            //     await axios.get('check_auth')
-            //         .then(() => null)
-            //         .catch(e => {
-            //             snackbar.error(e.response.data.message)
-            //             localStorage.removeItem('_token')
-            //         })
-            // }
+            token = localStorage.getItem('_token');
 
             if (!token) {
               next('/');
@@ -27454,7 +27450,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
     }
   },
   actions: {
-    getCategories: function getCategories(context, payload) {
+    getCategories: function getCategories(context) {
       return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee() {
         return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee$(_context) {
           while (1) {
@@ -27462,7 +27458,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
               case 0:
                 context.commit('changeLoadingStatus', true);
                 _context.next = 3;
-                return axios.post("get_categories", payload).then(function (res) {
+                return axios.post("get_categories").then(function (res) {
                   context.commit('populateCategories', res.data.categories);
                 })["catch"](function (e) {
                   return snackbar.error(e.response.statusText);

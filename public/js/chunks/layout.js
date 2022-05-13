@@ -199,54 +199,42 @@ __webpack_require__.r(__webpack_exports__);
       menuItems: [{
         text: "Dashboard",
         link: "/pos",
-        icon: "fas fa-home",
-        "public": true
+        icon: "fas fa-home"
       }, {
         text: "Sale",
         link: "/sale",
-        icon: "fa fa-sitemap",
-        "public": true
-      }, {
-        text: "Sale Report",
-        link: "/sale-report",
-        icon: "fa fa-list",
-        "public": false
-      }, {
-        text: "Category",
-        link: "/category",
-        icon: "fa fa-list",
-        "public": false
+        icon: "fa fa-sitemap"
       }, {
         text: "Product",
-        link: "/product",
         icon: "fa fa-list",
-        "public": true
+        childrenShow: false,
+        children: [{
+          text: "All Product",
+          link: "/product",
+          icon: "fa fa-list-ol"
+        }, {
+          text: "Category",
+          link: "/category",
+          icon: "fa fa-list"
+        }]
       }, {
-        text: "Settings",
-        link: "/shop-settings",
-        icon: "fa fa-cog",
-        "public": false
+        text: "Reports",
+        icon: "fa fa-file",
+        childrenShow: false,
+        children: [{
+          text: "Sale Report",
+          link: "/sale-report",
+          icon: "fa fa-list"
+        }]
       }, {
         text: "User",
         link: "/user",
-        icon: "fa fa-users",
-        "public": false
-      } // {
-      //     text: "Appointment",
-      //     icon: "fa fa-edit",
-      //     childrenShow: false,
-      //     children: [
-      //         {
-      //             text: "Appointment List",
-      //             link: "/appointment",
-      //         },
-      //         {
-      //             text: "Appointment Report",
-      //             link: "/appointment/report",
-      //         },
-      //     ],
-      // },
-      ]
+        icon: "fa fa-users"
+      }, {
+        text: "Settings",
+        link: "/shop-settings",
+        icon: "fa fa-cog"
+      }]
     };
   },
   methods: {
@@ -806,10 +794,7 @@ var render = function() {
                           [
                             _c(
                               "div",
-                              {
-                                staticClass:
-                                  "bg-white py-2 collapse-inner rounded"
-                              },
+                              { staticClass: "collapse-inner" },
                               [
                                 _vm.canAccess(menuItem.public)
                                   ? _vm._l(menuItem.children, function(
@@ -824,8 +809,9 @@ var render = function() {
                                           attrs: { to: child.link }
                                         },
                                         [
+                                          _c("i", { class: child.icon }),
                                           _vm._v(
-                                            "\n                                " +
+                                            " " +
                                               _vm._s(child.text) +
                                               "\n                            "
                                           )

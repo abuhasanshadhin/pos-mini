@@ -202,7 +202,6 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
 //
 //
 //
-//
 
 /* harmony default export */ __webpack_exports__["default"] = ({
   props: ["data"],
@@ -262,9 +261,9 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
     }
   },
   methods: {
-    onImageChange: function onImageChange() {
-      if (event.target.files.length == 0) return;
-      var file = event.target.files[0];
+    onImageChange: function onImageChange(e) {
+      if (e.target.files.length == 0) return;
+      var file = e.target.files[0];
       this.imagePreview = URL.createObjectURL(file);
       this.productImage = file;
     },
@@ -904,8 +903,7 @@ var render = function() {
                                     on: {
                                       "search:focus": function($event) {
                                         return _vm.$store.dispatch(
-                                          "category/getCategories",
-                                          { status: true }
+                                          "category/getCategories"
                                         )
                                       }
                                     },
@@ -1095,7 +1093,11 @@ var render = function() {
                               ref: "productImage",
                               staticClass: "form-control",
                               attrs: { type: "file" },
-                              on: { change: _vm.onImageChange }
+                              on: {
+                                change: function($event) {
+                                  return _vm.onImageChange($event)
+                                }
+                              }
                             })
                           ])
                         ])

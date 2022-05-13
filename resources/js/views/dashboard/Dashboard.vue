@@ -238,28 +238,34 @@ export default {
                 : [];
         },
     },
-    mounted() {
-        axios
-            .get("check_auth")
-            .then(() => null)
-            .catch((e) => {
-                snackbar.error(e.response.data.message);
-                localStorage.removeItem("_token");
-            });
-    },
     async created() {
+        this.isAuthenticated();
+
         for (let i = 0; i < 7; i++) {
             this.earningOverview.push(["-", 0]);
         }
+
         await this.$store.dispatch("getDashboardData");
+
         let dd = this.$store.getters["dashboardData"];
+
         if (dd != null) {
             let _lastData = dd.last_seven_days_sale;
             let header = [["Day", "Sales"]];
             this.earningOverview = header.concat(_lastData);
         }
     },
-    methods: {},
+    methods: {
+        isAuthenticated() {
+            axios
+                .get("check_auth")
+                .then(() => null)
+                .catch((e) => {
+                    snackbar.error(e.response.data.message);
+                    localStorage.removeItem("_token");
+                });
+        },
+    },
 };
 </script>
 

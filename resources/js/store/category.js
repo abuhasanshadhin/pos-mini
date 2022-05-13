@@ -17,9 +17,9 @@ export default {
     },
 
     actions: {
-        async getCategories(context, payload) {
+        async getCategories(context) {
             context.commit('changeLoadingStatus', true)
-            await axios.post(`get_categories`, payload).then(res => {
+            await axios.post(`get_categories`).then(res => {
                 context.commit('populateCategories', res.data.categories)
             }).catch(e => snackbar.error(e.response.statusText))
             context.commit('changeLoadingStatus', false)

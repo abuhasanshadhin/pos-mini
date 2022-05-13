@@ -45,8 +45,7 @@
                                                 <v-select
                                                     @search:focus="
                                                         $store.dispatch(
-                                                            'category/getCategories',
-                                                            { status: true }
+                                                            'category/getCategories'
                                                         )
                                                     "
                                                     :options="
@@ -139,7 +138,7 @@
                                     <div class="form-group">
                                         <label for="image">Image</label>
                                         <input
-                                            @change="onImageChange"
+                                            @change="onImageChange($event)"
                                             type="file"
                                             ref="productImage"
                                             class="form-control"
@@ -223,9 +222,9 @@ export default {
         },
     },
     methods: {
-        onImageChange() {
-            if (event.target.files.length == 0) return;
-            let file = event.target.files[0];
+        onImageChange(e) {
+            if (e.target.files.length == 0) return;
+            let file = e.target.files[0];
             this.imagePreview = URL.createObjectURL(file);
             this.productImage = file;
         },

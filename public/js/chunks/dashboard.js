@@ -264,14 +264,16 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
         while (1) {
           switch (_context.prev = _context.next) {
             case 0:
+              _this.isAuthenticated();
+
               for (i = 0; i < 7; i++) {
                 _this.earningOverview.push(["-", 0]);
               }
 
-              _context.next = 3;
+              _context.next = 4;
               return _this.$store.dispatch("getDashboardData");
 
-            case 3:
+            case 4:
               dd = _this.$store.getters["dashboardData"];
 
               if (dd != null) {
@@ -280,7 +282,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
                 _this.earningOverview = header.concat(_lastData);
               }
 
-            case 5:
+            case 6:
             case "end":
               return _context.stop();
           }
@@ -288,7 +290,16 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
       }, _callee);
     }))();
   },
-  methods: {}
+  methods: {
+    isAuthenticated: function isAuthenticated() {
+      axios.get("check_auth").then(function () {
+        return null;
+      })["catch"](function (e) {
+        snackbar.error(e.response.data.message);
+        localStorage.removeItem("_token");
+      });
+    }
+  }
 });
 
 /***/ }),

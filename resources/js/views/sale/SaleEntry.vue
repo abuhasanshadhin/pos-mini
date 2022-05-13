@@ -3,27 +3,41 @@
         <div class="row">
             <div class="col-md-7">
                 <div class="card shadow mb-4">
-                    <div class="card-body">
-                        <ul class="list-group categories">
-                            <li
-                                @click.prevent="selectCategory('all')"
-                                class="list-group-item"
-                                :class="{ active: categoryId == null }"
-                            >
-                                All
-                            </li>
-                            <li
-                                v-for="(category, i) in $store.getters[
-                                    'category/categories'
-                                ]"
-                                :key="i"
-                                @click.prevent="selectCategory(category)"
-                                class="list-group-item mr-1"
-                                :class="{ active: categoryId == category.id }"
-                            >
-                                {{ category.name }}
-                            </li>
-                        </ul>
+                    <div class="card-body products">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <small>Filter by category</small>
+                                <v-select
+                                    @search:focus="
+                                        $store.dispatch(
+                                            'category/getCategories'
+                                        )
+                                    "
+                                    :options="
+                                        $store.getters['category/categories']
+                                    "
+                                    label="name"
+                                    v-model="selectedCategory"
+                                ></v-select>
+                                <div
+                                    v-if="$store.getters['category/loading']"
+                                    class="slider slider-sm"
+                                >
+                                    <div class="line"></div>
+                                    <div class="sub-line inc"></div>
+                                    <div class="sub-line dec"></div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <small>Search Products</small>
+                                <input
+                                    type="text"
+                                    v-model="keywordForProductSearch"
+                                    placeholder="Search Products"
+                                    class="form-control"
+                                />
+                            </div>
+                        </div>
                         <div class="product-list">
                             <div v-if="_products.length" class="row">
                                 <div
@@ -319,12 +333,18 @@ export default {
             discountAmount: 0,
             taxAmount: 0,
             grandTotal: 0,
-            categoryId: null,
+            selectedCategory: { name: "- Choose Category -" },
+            keywordForProductSearch: null,
             publicPath: window.publicPath,
             notFoundImage: `${window.publicPath}/images/image-not-available.png`,
             currentSaleInfo: null,
             loading: false,
         };
+    },
+    watch: {
+        selectedCategory(value) {
+            if (!value) this.selectedCategory = { name: "- Choose Category -" };
+        },
     },
     computed: {
         _products() {
@@ -485,23 +505,8 @@ export default {
 .card {
     min-height: 460px;
 }
-.categories {
-    display: block;
-    overflow: auto;
-    white-space: nowrap;
-
-    .list-group-item {
-        display: inline-block;
-        border: 1px solid rgba(0, 0, 0, 0.125);
-        padding: 5px 15px;
-        border-radius: 5px;
-        text-transform: uppercase;
-        font-weight: bold;
-        margin-bottom: 5px;
-        cursor: pointer;
-        font-size: 14px;
-        user-select: none;
-    }
+.products {
+    padding-top: 3px;
 }
 .product-list {
     margin-top: 10px;

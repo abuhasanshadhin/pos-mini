@@ -119,16 +119,6 @@ export default {
                     ],
                 },
                 {
-                    text: "Settings",
-                    link: "/shop-settings",
-                    icon: "fa fa-cog",
-                },
-                {
-                    text: "User",
-                    link: "/user",
-                    icon: "fa fa-users",
-                },
-                {
                     text: "Reports",
                     icon: "fa fa-file",
                     childrenShow: false,
@@ -139,6 +129,16 @@ export default {
                             icon: "fa fa-list",
                         },
                     ],
+                },
+                {
+                    text: "User",
+                    link: "/user",
+                    icon: "fa fa-users",
+                },
+                {
+                    text: "Settings",
+                    link: "/shop-settings",
+                    icon: "fa fa-cog",
                 },
             ],
         };

@@ -327,6 +327,20 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 
 /* harmony default export */ __webpack_exports__["default"] = ({
   components: {
@@ -339,12 +353,22 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
       discountAmount: 0,
       taxAmount: 0,
       grandTotal: 0,
-      categoryId: null,
+      selectedCategory: {
+        name: "- Choose Category -"
+      },
+      keywordForProductSearch: null,
       publicPath: window.publicPath,
       notFoundImage: "".concat(window.publicPath, "/images/image-not-available.png"),
       currentSaleInfo: null,
       loading: false
     };
+  },
+  watch: {
+    selectedCategory: function selectedCategory(value) {
+      if (!value) this.selectedCategory = {
+        name: "- Choose Category -"
+      };
+    }
   },
   computed: {
     _products: function _products() {
@@ -548,7 +572,7 @@ exports = module.exports = __webpack_require__(/*! ../../../../node_modules/css-
 
 
 // module
-exports.push([module.i, ".card[data-v-d2d71c7c] {\n  min-height: 460px;\n}\n.categories[data-v-d2d71c7c] {\n  display: block;\n  overflow: auto;\n  white-space: nowrap;\n}\n.categories .list-group-item[data-v-d2d71c7c] {\n  display: inline-block;\n  border: 1px solid rgba(0, 0, 0, 0.125);\n  padding: 5px 15px;\n  border-radius: 5px;\n  text-transform: uppercase;\n  font-weight: bold;\n  margin-bottom: 5px;\n  cursor: pointer;\n  font-size: 14px;\n  user-select: none;\n}\n.product-list[data-v-d2d71c7c] {\n  margin-top: 10px;\n  height: 363px;\n  overflow-y: scroll;\n  overflow-x: hidden;\n  padding-right: 5px;\n}\n.product[data-v-d2d71c7c] {\n  border: 1px solid #c4c4c4;\n  text-align: center;\n  margin-bottom: 10px;\n  padding: 10px 10px 5px;\n  cursor: pointer;\n  position: relative;\n}\n.product img[data-v-d2d71c7c] {\n  width: 100%;\n  height: 100px;\n  object-fit: contain;\n  margin-bottom: 10px;\n}\n.product h5[data-v-d2d71c7c] {\n  font-size: 15px;\n  font-weight: bold;\n  color: #4d4d4d;\n  line-height: 1;\n  height: 17px;\n  overflow: hidden;\n}\n.product h6[data-v-d2d71c7c] {\n  font-weight: bold;\n  color: #254dc1;\n  line-height: 1;\n}\n.product .overlay[data-v-d2d71c7c] {\n  position: absolute;\n  top: 0;\n  left: 0;\n  height: 100%;\n  width: 100%;\n  background: rgba(0, 0, 0, 0.63);\n}\n.product .overlay i[data-v-d2d71c7c] {\n  color: #ffffff;\n  font-size: 40px;\n  position: relative;\n  top: 50%;\n  transform: translateY(-50%);\n}\n.cart-wrapper[data-v-d2d71c7c] {\n  height: 200px;\n  padding-right: 8px;\n}\n.cart-table[data-v-d2d71c7c] {\n  width: 100%;\n}\n.cart-table tr[data-v-d2d71c7c] {\n  border-bottom: 1px solid #e4e3e3;\n}\n.cart-table td[data-v-d2d71c7c] {\n  padding: 8px 0;\n  vertical-align: middle;\n}\n.cart-product h6[data-v-d2d71c7c] {\n  line-height: 1;\n  font-size: 14px;\n  margin-left: 5px;\n  margin-bottom: 5px;\n}\n.btn-qty[data-v-d2d71c7c] {\n  border-radius: 50%;\n  padding: 1px 5px;\n  font-size: 12px;\n}\n.amount-table[data-v-d2d71c7c] {\n  width: 100%;\n  margin: 15px 0;\n}\n.amount-table tr[data-v-d2d71c7c] {\n  border-bottom: 1px solid #e4e3e3;\n}\n.amount-input[data-v-d2d71c7c] {\n  width: 80px;\n  text-align: center;\n  display: inline-block;\n  margin-left: 5px;\n}\n", ""]);
+exports.push([module.i, ".card[data-v-d2d71c7c] {\n  min-height: 460px;\n}\n.products[data-v-d2d71c7c] {\n  padding-top: 3px;\n}\n.product-list[data-v-d2d71c7c] {\n  margin-top: 10px;\n  height: 363px;\n  overflow-y: scroll;\n  overflow-x: hidden;\n  padding-right: 5px;\n}\n.product[data-v-d2d71c7c] {\n  border: 1px solid #c4c4c4;\n  text-align: center;\n  margin-bottom: 10px;\n  padding: 10px 10px 5px;\n  cursor: pointer;\n  position: relative;\n}\n.product img[data-v-d2d71c7c] {\n  width: 100%;\n  height: 100px;\n  object-fit: contain;\n  margin-bottom: 10px;\n}\n.product h5[data-v-d2d71c7c] {\n  font-size: 15px;\n  font-weight: bold;\n  color: #4d4d4d;\n  line-height: 1;\n  height: 17px;\n  overflow: hidden;\n}\n.product h6[data-v-d2d71c7c] {\n  font-weight: bold;\n  color: #254dc1;\n  line-height: 1;\n}\n.product .overlay[data-v-d2d71c7c] {\n  position: absolute;\n  top: 0;\n  left: 0;\n  height: 100%;\n  width: 100%;\n  background: rgba(0, 0, 0, 0.63);\n}\n.product .overlay i[data-v-d2d71c7c] {\n  color: #ffffff;\n  font-size: 40px;\n  position: relative;\n  top: 50%;\n  transform: translateY(-50%);\n}\n.cart-wrapper[data-v-d2d71c7c] {\n  height: 200px;\n  padding-right: 8px;\n}\n.cart-table[data-v-d2d71c7c] {\n  width: 100%;\n}\n.cart-table tr[data-v-d2d71c7c] {\n  border-bottom: 1px solid #e4e3e3;\n}\n.cart-table td[data-v-d2d71c7c] {\n  padding: 8px 0;\n  vertical-align: middle;\n}\n.cart-product h6[data-v-d2d71c7c] {\n  line-height: 1;\n  font-size: 14px;\n  margin-left: 5px;\n  margin-bottom: 5px;\n}\n.btn-qty[data-v-d2d71c7c] {\n  border-radius: 50%;\n  padding: 1px 5px;\n  font-size: 12px;\n}\n.amount-table[data-v-d2d71c7c] {\n  width: 100%;\n  margin: 15px 0;\n}\n.amount-table tr[data-v-d2d71c7c] {\n  border-bottom: 1px solid #e4e3e3;\n}\n.amount-input[data-v-d2d71c7c] {\n  width: 80px;\n  text-align: center;\n  display: inline-block;\n  margin-left: 5px;\n}\n", ""]);
 
 // exports
 
@@ -606,59 +630,72 @@ var render = function() {
       _c("div", { staticClass: "row" }, [
         _c("div", { staticClass: "col-md-7" }, [
           _c("div", { staticClass: "card shadow mb-4" }, [
-            _c("div", { staticClass: "card-body" }, [
-              _c(
-                "ul",
-                { staticClass: "list-group categories" },
-                [
-                  _c(
-                    "li",
-                    {
-                      staticClass: "list-group-item",
-                      class: { active: _vm.categoryId == null },
+            _c("div", { staticClass: "card-body products" }, [
+              _c("div", { staticClass: "row" }, [
+                _c(
+                  "div",
+                  { staticClass: "col-md-6" },
+                  [
+                    _c("small", [_vm._v("Filter by category")]),
+                    _vm._v(" "),
+                    _c("v-select", {
+                      attrs: {
+                        options: _vm.$store.getters["category/categories"],
+                        label: "name"
+                      },
                       on: {
-                        click: function($event) {
-                          $event.preventDefault()
-                          return _vm.selectCategory("all")
-                        }
-                      }
-                    },
-                    [
-                      _vm._v(
-                        "\n                            All\n                        "
-                      )
-                    ]
-                  ),
-                  _vm._v(" "),
-                  _vm._l(_vm.$store.getters["category/categories"], function(
-                    category,
-                    i
-                  ) {
-                    return _c(
-                      "li",
-                      {
-                        key: i,
-                        staticClass: "list-group-item mr-1",
-                        class: { active: _vm.categoryId == category.id },
-                        on: {
-                          click: function($event) {
-                            $event.preventDefault()
-                            return _vm.selectCategory(category)
-                          }
+                        "search:focus": function($event) {
+                          return _vm.$store.dispatch("category/getCategories")
                         }
                       },
-                      [
-                        _vm._v(
-                          "\n                            " +
-                            _vm._s(category.name) +
-                            "\n                        "
-                        )
-                      ]
-                    )
+                      model: {
+                        value: _vm.selectedCategory,
+                        callback: function($$v) {
+                          _vm.selectedCategory = $$v
+                        },
+                        expression: "selectedCategory"
+                      }
+                    }),
+                    _vm._v(" "),
+                    _vm.$store.getters["category/loading"]
+                      ? _c("div", { staticClass: "slider slider-sm" }, [
+                          _c("div", { staticClass: "line" }),
+                          _vm._v(" "),
+                          _c("div", { staticClass: "sub-line inc" }),
+                          _vm._v(" "),
+                          _c("div", { staticClass: "sub-line dec" })
+                        ])
+                      : _vm._e()
+                  ],
+                  1
+                ),
+                _vm._v(" "),
+                _c("div", { staticClass: "col-md-6" }, [
+                  _c("small", [_vm._v("Search Products")]),
+                  _vm._v(" "),
+                  _c("input", {
+                    directives: [
+                      {
+                        name: "model",
+                        rawName: "v-model",
+                        value: _vm.keywordForProductSearch,
+                        expression: "keywordForProductSearch"
+                      }
+                    ],
+                    staticClass: "form-control",
+                    attrs: { type: "text", placeholder: "Search Products" },
+                    domProps: { value: _vm.keywordForProductSearch },
+                    on: {
+                      input: function($event) {
+                        if ($event.target.composing) {
+                          return
+                        }
+                        _vm.keywordForProductSearch = $event.target.value
+                      }
+                    }
                   })
-                ],
-                2
-              ),
+                ])
+              ]),
               _vm._v(" "),
               _c("div", { staticClass: "product-list" }, [
                 _vm._products.length

@@ -23,7 +23,9 @@
 
     <script>
         window.laravel = {
-            base_url: "{{ url('/') }}"
+            base_url: "{{ url('/') }}/pos-mini"
+            public_path: "{{ public_path('/') }}"
+            api_base_url: "{{ url('/') }}/pos-mini/api"
         }
     </script>
     {{-- <script src="{{ secure_asset('js/app.js') }}"></script> --}}

@@ -19,9 +19,8 @@ Vue.use(excel)
 Vue.component('v-select', vSelect)
 Vue.component('date-picker', DatePicker)
 
-let domain = window.location.origin
-let apiBaseURL = `${domain}/api/`
-window.publicPath = `${domain}/public`
+let apiBaseURL = window.laravel.api_base_url
+window.publicPath = window.laravel.public_path
 
 window.axios = Axios.create({ baseURL: apiBaseURL })
 
